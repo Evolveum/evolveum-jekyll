@@ -65,9 +65,15 @@ module Evolveum
             s = StringIO.new
             s << '<ol class="breadcrumb">'
             breadcrumbs = navtree.breadcrumbs(context['page']['url'])
-            breadcrumbs.each do |crumb|
+            breadcrumbs.each_with_index do |crumb, i|
                 s << '<li class="breadcrumb-item">'
-                crumb.append_label_link(s)
+                if i == breadcrumbs.length - 1 && crumb.active?(context['page']['url'])
+                    s << "<a href=\"#{crumb.url}\" aria-current=\"page\">"
+                    s << crumb.label
+                    s << "</a>"
+                else
+                    crumb.append_label_link(s)
+                end
                 s << '</li>'
             end
             s << '</ol>'
@@ -186,15 +192,15 @@ module Evolveum
 
         def append_li_label_start(s, node, currentPageUrl, indent)
             s << node.indent(indent)
-            s << "<!--"
-            s << node.display_order.to_s
-            s << "-->"
             if (node.active?(currentPageUrl))
                 s << '<li class="active">'
+                s << "<a href=\"#{node.url}\" aria-current=\"page\">"
+                s << node.label
+                s << "</a>"
             else
                 s << "<li>"
+                node.append_label_link(s)
             end
-            node.append_label_link(s)
         end
 
     end

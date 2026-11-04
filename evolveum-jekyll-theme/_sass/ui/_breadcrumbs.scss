@@ -1,0 +1,14 @@
+.breadcrumb-item > a {
+  display: inline-block;
+  min-height: 1.5rem;
+  padding-block: 0.1875rem;
+  margin-block: -0.1875rem;
+}
+
+.breadcrumb-item > a {
+  color: var(--ev-color-link);
+}
+
+.breadcrumb-item > a[aria-current="page"] {
+  color: var(--ev-color-text);
+}

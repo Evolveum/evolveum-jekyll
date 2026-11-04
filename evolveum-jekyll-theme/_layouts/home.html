@@ -3,15 +3,17 @@ layout: default
 ---
 
 <div class="row">
-    <p id="navtree-toggle">
-        Navigation Tree <i class="fa-solid fa-angle-down"></i>
-    </p>
-    <div class="d-none d-md-block col-md-3 navtree-column navtree-fixed pt-1">
-        <div class="navtree">
-            {% navtree %}
+    <nav class="ev-sidebar" aria-label="Documentation">
+        <button type="button" id="navtree-toggle" aria-expanded="false" aria-controls="navtree-panel">
+            Navigation Tree <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+        </button>
+        <div id="navtree-panel" class="d-none d-md-block col-md-3 navtree-column navtree-fixed pt-1">
+            <div class="navtree">
+                {% navtree %}
+            </div>
         </div>
-    </div>
-    <div class="col-md-9 col-sm-12 content-left-margin">
+    </nav>
+    <main id="main-content" class="col-md-9 col-sm-12 content-left-margin" tabindex="-1">
         {{ content }}
-    </div>
+    </main>
 </div>

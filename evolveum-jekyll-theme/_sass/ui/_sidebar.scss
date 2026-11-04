@@ -1,0 +1,62 @@
+.ev-sidebar #navtree-toggle {
+  width: fit-content;
+  min-height: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: inherit;
+}
+
+.ev-sidebar .navtree {
+  line-height: var(--ev-line-height);
+
+  li.active {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.2em;
+      left: -0.75rem;
+      width: 3px;
+      height: 1.1em;
+      background-color: var(--ev-color-link);
+    }
+  }
+
+  li > a {
+    color: var(--ev-color-link);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ev-color-link-hover);
+      text-decoration: underline;
+    }
+  }
+
+  li > a[aria-current="page"] {
+    font-weight: 600;
+    color: var(--ev-color-text);
+  }
+}
+
+@media (min-width: 768px) {
+  .ev-sidebar .navtree-fixed {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    &:hover,
+    &:focus-within {
+      scrollbar-color: #c1c1c1 transparent;
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ev-sidebar {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
