@@ -16,6 +16,10 @@
     line-height: 1.5;
     letter-spacing: 0.025em;
   }
+
+  .navbar-nav .nav-link[aria-current="true"] {
+    font-weight: 600;
+  }
 }
 
 .ev-search-trigger {
@@ -54,4 +58,8 @@
   &:hover {
     text-decoration: underline;
   }
+}
+
+.navbar-fixed {
+  padding-inline: max(var(--ev-space-3), calc((100% - var(--ev-wrapper)) / 2));
 }

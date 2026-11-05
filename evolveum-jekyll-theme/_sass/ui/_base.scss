@@ -53,6 +53,33 @@ a {
     margin-bottom: 0.75em;
   }
 
+  .ev-visually-hidden + :is(h2, h3, h4, h5, h6) {
+    margin-top: 0;
+  }
+
+  > h1 {
+    margin: 0 0 var(--ev-space-4);
+  }
+
+  .admonitionblock {
+    font-size: var(--ev-fz-table);
+    line-height: var(--ev-lh-table);
+  }
+
+  table:not(.admonitionblock *, .colist *) {
+    font-size: var(--ev-fz-table);
+    line-height: var(--ev-lh-table);
+  }
+
+  > :is(.author, .page-meta) {
+    margin-top: calc(-1 * var(--ev-space-3));
+    margin-bottom: var(--ev-space-4);
+  }
+
+  > :is(h1, .author, .page-meta, nav[class^="toc-"]) + .sect1 > h2:first-child {
+    margin-top: 0;
+  }
+
   .sectionbody > .sect2:first-child > h3,
   :is(h3, h4, h5) + :is(.sect3, .sect4, .sect5) > :is(h4, h5, h6) {
     margin-top: 0;

@@ -6,8 +6,10 @@
     <div class="collapse navbar-collapse" id="navbar-list">
         <ul class="navbar-nav ml-auto mr-5">
             {% for nav in site.data.navbar %}
+            {%- assign primary_active = false -%}
+            {%- if site.navigation.sidebar == 'section' and nav.url == page.nav_primary_url -%}{%- assign primary_active = true -%}{%- endif %}
             <li class="nav-item">
-                <a class="nav-link" href="{{ nav.url }}">{{ nav.label | escape }}</a>
+                <a class="nav-link" href="{{ nav.url }}"{% if primary_active %} aria-current="true"{% endif %}>{{ nav.label | escape }}</a>
             </li>
             {% endfor %}
         </ul>

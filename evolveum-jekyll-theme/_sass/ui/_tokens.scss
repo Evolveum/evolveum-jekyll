@@ -12,6 +12,10 @@
   --ev-color-bg: #ffffff;
   --ev-color-bg-subtle: #f8f8f8;
   --ev-color-separator: rgba(130, 130, 130, 0.1);
+  --ev-color-guide: rgba(130, 130, 130, 0.25);
+  --ev-wrapper: min(87.5rem, 90dvw);
+  --ev-header-height: 69px;
+  --ev-aside-width: 15rem;
 
   --ev-space-1: 0.25rem;
   --ev-space-2: 0.5rem;
@@ -27,6 +31,8 @@
   --ev-font-family: "Roboto", sans-serif;
   --ev-fz-content: 1.125rem;
   --ev-lh-content: 1.6;
+  --ev-fz-table: 0.9375rem;
+  --ev-lh-table: 1.5;
   --ev-fz-h1: clamp(2rem, calc(1rem + 2.667vw), 3rem);
   --ev-fz-h2: clamp(1.75rem, calc(1.5rem + 0.667vw), 2rem);
   --ev-fz-h3: clamp(1.625rem, calc(1.438rem + 0.5vw), 1.813rem);

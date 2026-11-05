@@ -53,6 +53,12 @@
     
     const report = document.getElementById("docs-report");
 
+    $(document).on("click", "[data-ev-report]", function() {
+        if (report) {
+            report.showModal();
+        }
+    });
+
     $("#noSiteReviewThumb").on("click", function() {
         $(this).toggleClass('on');
         if ($("#yesSiteReviewThumb").hasClass("on")) {
