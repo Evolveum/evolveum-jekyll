@@ -16,8 +16,9 @@
     <link rel="stylesheet" href="/assets/css/datatables.min.css" />
     <!--<link rel="stylesheet" href="/assets/css/fontawesome.min.css" />
     <link rel="stylesheet" href="/assets/css/v5-font-face.min.css" />--->
+    {%- unless site.icons == "svg" %}
     <link rel="stylesheet" href="/assets/css/all.min.css" />
-    <link rel="stylesheet" href="/assets/css/v4-shims.min.css" />
+    {%- endunless %}
     <link rel="stylesheet" href="/assets/css/rouge-github.css" />
     <link rel="stylesheet" href="/assets/css/font-evosome.css" />
     <link rel="stylesheet" href="/assets/css/ui.css" />

@@ -1,7 +1,7 @@
 {%- if site.environment.name contains "docs" %}
 <div id="select-version" class="ev-version-select"{% unless page.url contains "/midpoint/reference" %} hidden{% endunless %}>
   <label class="ev-aside__title" for="select-version-picker">Documentation version</label>
-  <select class="custom-select versioningButton" id="select-version-picker">
+  <select class="ev-select versioningButton" id="select-version-picker">
     <option data-tokens="master">Development</option>
     {%- assign versions = site.data.midpoint-versions | reverse %}
     {%- for v in versions %}

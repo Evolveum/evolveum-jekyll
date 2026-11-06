@@ -1,6 +1,16 @@
 .breadcrumb {
   display: block;
+  margin: 0 0 1rem;
+  padding: 0;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  font-size: 0.75rem;
   line-height: 1.5rem;
+  list-style: none;
+}
+
+.breadcrumb-item.active {
+  color: #6c757d;
 }
 
 .breadcrumb-item,

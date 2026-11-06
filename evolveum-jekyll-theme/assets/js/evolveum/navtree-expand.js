@@ -15,11 +15,11 @@ $(document).ready(function() {
     $("#navtree-toggle").click(function() {
         const $toggle = $(this);
         const $navtree = $("#" + $toggle.attr("aria-controls"));
-        const opening = $navtree.hasClass("d-none");
+        const opening = !$navtree.hasClass("is-open");
         const duration = reduceMotion.matches ? 0 : 400;
 
         if (opening) {
-            $navtree.removeClass("d-none").css({
+            $navtree.addClass("is-open").css({
                 'height': '0',
                 'overflow': 'hidden'
             }).animate({
@@ -38,7 +38,7 @@ $(document).ready(function() {
             }).animate({
                 'height': '0'
             }, duration, function() {
-                $navtree.addClass("d-none").css({
+                $navtree.removeClass("is-open").css({
                     'height': '',
                     'overflow': ''
                 });
@@ -46,9 +46,6 @@ $(document).ready(function() {
         }
 
         $toggle.attr("aria-expanded", opening ? "true" : "false");
-        $toggle.find("i")
-            .toggleClass("fa-angle-down", !opening)
-            .toggleClass("fa-angle-up", opening);
     });
 
 });

@@ -3,6 +3,9 @@
   --ev-color-alpha-02: hsl(214, 73%, 20%);
   --ev-color-alpha-05: hsl(207, 34%, 45%);
   --ev-color-alpha-06: hsl(197, 45%, 75%);
+  --ev-color-alpha-07: hsl(197, 45%, 90%);
+  --ev-color-omega-02: hsl(0, 0%, 97%);
+  --ev-color-omega-03: hsl(0, 0%, 94%);
 
   --ev-color-text: var(--ev-color-alpha-02);
   --ev-color-text-muted: #595959;
@@ -13,6 +16,27 @@
   --ev-color-bg-subtle: #f8f8f8;
   --ev-color-separator: rgba(130, 130, 130, 0.1);
   --ev-color-guide: rgba(130, 130, 130, 0.25);
+
+  --ev-button-radius: 0.5rem;
+  --ev-button-primary-bg: var(--ev-color-alpha-01);
+  --ev-button-primary-text: #ffffff;
+  --ev-button-secondary-bg: #ffffff;
+  --ev-button-secondary-text: var(--ev-color-alpha-02);
+  --ev-button-secondary-border: var(--ev-color-alpha-02);
+  --ev-button-hover-bg: var(--ev-color-alpha-06);
+  --ev-button-hover-text: var(--ev-color-alpha-02);
+
+  --ev-field-border: var(--ev-color-alpha-02);
+  --ev-field-radius: 0.375rem;
+  --ev-field-text: var(--ev-color-alpha-01);
+  --ev-field-bg1: var(--ev-color-omega-02);
+  --ev-field-bg2: var(--ev-color-omega-03);
+
+  --ev-table-border: var(--ev-color-omega-03);
+  --ev-table-head-bg: var(--ev-color-alpha-07);
+  --ev-table-stripe-bg: var(--ev-color-omega-02);
+  --ev-table-head-solid: var(--ev-color-alpha-07);
+
   --ev-wrapper: min(87.5rem, 90dvw);
   --ev-header-height: 69px;
   --ev-aside-width: 15rem;
@@ -43,4 +67,12 @@
   --ev-focus-width: 3px;
   --ev-focus-offset: 2px;
   --ev-z-skip-link: 1000;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --ev-table-head-bg: color-mix(in srgb, var(--ev-color-alpha-06) 25%, transparent);
+    --ev-table-stripe-bg: color-mix(in srgb, hsl(0, 0%, 20%) 5%, transparent);
+    --ev-table-head-solid: color-mix(in srgb, var(--ev-color-alpha-06) 25%, var(--ev-color-bg));
+  }
 }

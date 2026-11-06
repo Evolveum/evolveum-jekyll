@@ -27,6 +27,8 @@
     });
   }
 
+  const header = document.querySelector(".ev-header");
+  const headerHeight = header ? header.offsetHeight : 69;
   const observer = new IntersectionObserver(function(changes) {
     changes.forEach(function(change) {
       if (change.isIntersecting) {
@@ -41,7 +43,7 @@
     if (current) {
       setCurrent(current.link);
     }
-  }, { rootMargin: "-69px 0px -70% 0px" });
+  }, { rootMargin: "-" + headerHeight + "px 0px -70% 0px" });
 
   entries.forEach(function(entry) {
     observer.observe(entry.heading);

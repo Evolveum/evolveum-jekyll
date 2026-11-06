@@ -19,10 +19,9 @@ $(document).ready(function() {
                 table.style.display = 'none';
             });
             releaseNavTables[index].style.display = '';
-            releaseNavTabs.forEach(tab => {
-                tab.classList.remove('active');
+            releaseNavTabs.forEach(other => {
+                other.setAttribute('aria-pressed', String(other === tab));
             });
-            tab.classList.add('active');
         });
     });
 });

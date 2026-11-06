@@ -47,22 +47,9 @@ $ev-search-categories: (
   }
 }
 
-#docssearchbutton:not(:hover):not(:active) {
-  color: #a35f00;
-}
-
-.versioningButton:is(:hover, :focus, :active) {
-  border-color: #707070;
-  color: var(--ev-color-text);
-  background-color: var(--ev-color-bg-subtle);
-  box-shadow: none;
-}
-
 select.versioningButton {
   width: 220px;
   max-width: 100%;
-  padding-right: 1.75rem;
-  text-align: left;
 }
 
 #version-search-select {
@@ -74,7 +61,6 @@ select.versioningButton {
   display: flex;
   align-items: center;
   width: 100%;
-  color: var(--ev-color-text-muted);
 }
 
 #version-search-label {
@@ -93,8 +79,8 @@ select.versioningButton {
   max-height: 300px;
   overflow-y: auto;
   padding: var(--ev-space-1) var(--ev-space-2);
-  border: 1px solid #b1b1b1;
-  border-radius: 0.2rem;
+  border: 1px solid var(--ev-field-border);
+  border-radius: var(--ev-field-radius);
   background-color: var(--ev-color-bg);
   font-size: var(--ev-font-size-sm);
 
@@ -128,8 +114,9 @@ html:has(#search-modal[open]) {
 .ev-report-dialog {
   width: min(30rem, calc(100vw - 2rem));
   padding: 1rem;
-  border: 1px solid #b1b1b1;
-  border-radius: 0.3rem;
+  border: 0;
+  border-radius: var(--ev-button-radius);
+  box-shadow: 0 0.5rem 2rem -0.5rem rgba(14, 46, 88, 0.35);
   font-size: 1rem;
   font-weight: 400;
   text-align: left;
@@ -137,6 +124,10 @@ html:has(#search-modal[open]) {
   &::backdrop {
     background-color: rgb(0 0 0 / 50%);
   }
+}
+
+.ev-report-dialog .ev-button + .ev-button {
+  margin-left: var(--ev-space-2);
 }
 
 .ev-report-title {

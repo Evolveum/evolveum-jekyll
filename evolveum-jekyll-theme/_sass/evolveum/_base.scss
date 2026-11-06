@@ -1,5 +1,5 @@
 html {
-    scroll-padding-top: calc( 69px + 0.5rem);
+    scroll-padding-top: calc(var(--ev-header-height, 69px) + 0.5rem);
     /* Offset for navbar, used for anchor links woth hashes */
 }
 
@@ -11,20 +11,6 @@ p {
     @if $paragraph-max-width !=0 {
         max-width: $paragraph-max-width;
     }
-}
-
-// NAVBAR
-nav.navbar {
-    border-bottom: 1px solid $separator-line-color;
-}
-
-.navbar-fixed {
-    overflow: hidden;
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background-color: $white !important;
-    z-index: 99;
 }
 
 // NAVTREE
@@ -54,7 +40,8 @@ nav.navbar {
             transform: scaleX(0);
             transition: transform 0.2s ease;
         }
-        i {
+        i,
+        .ev-icon {
             margin-left: 0.25rem;
             transition: transform 0.2s ease;
         }
@@ -108,10 +95,6 @@ nav.navbar {
     >ul:not(:first-child) {
         padding-left: 0.5rem;
     }
-}
-
-.navbar-brand {
-    font-size: 1.75rem;
 }
 
 .breadcrumb-item>a {

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" | strip }}" class="h-100">
+<html lang="{{ page.lang | default: site.lang | default: "en" | strip }}">
 
 {%- include head.html -%}
 
-<body class="h-100">
+<body>
 
     <a class="ev-skip-link" href="#main-content">Skip to content</a>
 
-    <div id="page-container" class="container-fluid pr-0 pl-0 h-100 d-flex flex-column">
+    <div id="page-container" class="ev-page-container">
 
         <header>
             {%- include header.html -%}
@@ -16,11 +16,11 @@
         {%- include search-modal.html -%}
 
         {%- if content contains 'id="main-content"' %}
-        <div class="ev-page container-fluid">
+        <div class="ev-page">
             {{ content }}
         </div>
         {%- else %}
-        <main id="main-content" class="ev-page container-fluid" tabindex="-1">
+        <main id="main-content" class="ev-page" tabindex="-1">
             {{ content }}
         </main>
         {%- endif %}
@@ -29,6 +29,8 @@
 
         <script src="/assets/js/jquery-3.5.1.min.js"></script>
         <script src="/assets/js/evolveum/disclosure.js"></script>
+        <script src="/assets/js/evolveum/header-height.js"></script>
+        <script src="/assets/js/evolveum/icons.js"></script>
         <script src="/assets/js/datatables.min.js"></script>
         <script src="/assets/js/mermaid.min.js"></script>
         <!--<script>

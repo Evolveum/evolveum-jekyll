@@ -1,22 +1,29 @@
-<nav class="navbar navbar-light navbar-fixed navbar-expand-md mb-4" aria-label="Main">
-    <a class="navbar-brand" href="/">{{ site.title | default: "Evolveum"}}</a>
-    <button class="navbar-toggler navbar-light" type="button" data-ev-toggle aria-controls="navbar-list" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+<nav class="ev-header" aria-label="Main">
+    <a class="ev-header__brand" href="/">{{ site.title | default: "Evolveum"}}</a>
+    <button class="ev-header__toggle" type="button" data-ev-toggle aria-controls="navbar-list" aria-expanded="false">
+        <span class="ev-header__toggle-open">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg>
+            <span class="ev-visually-hidden">Open menu</span>
+        </span>
+        <span class="ev-header__toggle-close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
+            <span class="ev-visually-hidden">Close menu</span>
+        </span>
     </button>
-    <div class="collapse navbar-collapse" id="navbar-list">
-        <ul class="navbar-nav ml-auto mr-5">
+    <div class="ev-header__menu" id="navbar-list">
+        <ul class="ev-header__nav">
             {% for nav in site.data.navbar %}
             {%- assign primary_active = false -%}
             {%- if site.navigation.sidebar == 'section' and nav.url == page.nav_primary_url -%}{%- assign primary_active = true -%}{%- endif %}
-            <li class="nav-item">
-                <a class="nav-link" href="{{ nav.url }}"{% if primary_active %} aria-current="true"{% endif %}>{{ nav.label | escape }}</a>
+            <li>
+                <a class="ev-header__link" href="{{ nav.url }}"{% if primary_active %} aria-current="true"{% endif %}>{{ nav.label | escape }}</a>
             </li>
             {% endfor %}
         </ul>
 
-        <button type="button" id="searchToggle" class="ev-search-trigger mt-2 mt-md-0 mr-sm-2" aria-haspopup="dialog">
+        <button type="button" id="searchToggle" class="ev-search-trigger" aria-haspopup="dialog">
             <span>Search</span>
-            <i class="fas fa-search" aria-hidden="true"></i>
+            {% icon "search" %}
         </button>
     </div>
 </nav>

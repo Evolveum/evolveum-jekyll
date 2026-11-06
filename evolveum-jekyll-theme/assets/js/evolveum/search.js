@@ -86,7 +86,6 @@
             letters.delete(name);
         }
         $(this).toggleClass('on', selected).attr('aria-pressed', String(selected));
-        $(this).find('i').toggleClass('fas fa-check', selected);
         searchForPhrase();
     });
 
@@ -453,7 +452,7 @@
                     const upkeepColor = ["orange", "red", "green", "yellow"].includes(upkeepStatus)
                         ? upkeepStatus : "unknown";
 
-                    contentTriangleClass = "fas fa-exclamation-triangle conditionTriangle"
+                    contentTriangleIcon = evIcons.svg("alert-triangle", "conditionTriangle")
                     contentStatusArray = [data.results[i].fields.obsolete, data.results[i].fields.deprecated, data.results[i].fields.experimental, data.results[i].fields.planned, data.results[i].fields.outdated]
                     contentStatusValuesArray = ["obsolete", "deprecated", "experimental", "planned", "outdated"]
                     contentStatus = "" // TODO as array
@@ -468,7 +467,7 @@
 
                     if (contentStatus == "") {
                         contentStatus = "up-to-date"
-                        contentTriangleClass = ""
+                        contentTriangleIcon = ""
                     }
 
                     let pageUrl = isCatalog
@@ -502,14 +501,14 @@
                     const tooltip = isCatalog
                         ? `<span class="tooltip-preview"><p>Integration application</p><p>Last modification date: ${escapeHtml(displayDate)}</p><p>Search likes: ${escapeHtml(searchUpvotes)}</p></span>`
                         : `<span class="tooltip-preview"><p>Last modification date: ${escapeHtml(displayDate)}</p>
-                    <p>Upkeep status: ${escapeHtml(upkeepStatus)} <i class="fa fa-circle upkeep-${upkeepColor}"></i>
-                    </p><p>Search likes: ${escapeHtml(searchUpvotes)}</p><p>Docs likes: ${escapeHtml(docsUpvotes)}</p>{% if site.environment.name contains "docs" %}<p>Version: ${escapeHtml(tooltipVer)}</p>{% endif %}<p>Author: ${escapeHtml(author)}</p><p>Content: ${escapeHtml(contentStatus)} <i class="${contentTriangleClass}" style="margin-left: 5px;"></i></p></span>`;
+                    <p>Upkeep status: ${escapeHtml(upkeepStatus)} ${evIcons.svg("circle", "upkeep-" + upkeepColor, { filled: true })}
+                    </p><p>Search likes: ${escapeHtml(searchUpvotes)}</p><p>Docs likes: ${escapeHtml(docsUpvotes)}</p>{% if site.environment.name contains "docs" %}<p>Version: ${escapeHtml(tooltipVer)}</p>{% endif %}<p>Author: ${escapeHtml(author)}</p><p>Content: ${escapeHtml(contentStatus)} ${contentTriangleIcon ? evIcons.svg("alert-triangle", "conditionTriangle", { style: "margin-left: 5px;" }) : ""}</p></span>`;
                     const resultTag = pageUrl ? 'a' : 'span';
                     const linkAttribute = pageUrl ? ` href="${escapeHtml(pageUrl)}"` : '';
-                    const vote = `<button type="button" class="vote" id="${escapeHtml(data.results[i].id)}up" aria-pressed="false" aria-label="Like: ${escapeHtml(cleanTitle)}"><i class="fas fa-thumbs-up" aria-hidden="true"></i></button>`;
-                    showItems.push(`<li class="ev-search-result"><span class="trigger-details searchResult"><${resultTag} aria-describedby="${escapeHtml(data.results[i].id)}details" class="aWithoutUnderline list-group-item border-0 search-list-item"${linkAttribute}
-                    id="${escapeHtml(data.results[i].id)}site"><i class="fas fa-align-left" aria-hidden="true"></i>
-                    <span class="font1 searchResultTitle {% if site.environment.name contains "docs" %}${branchClass}{% endif %}">&nbsp;${title}</span>{% if site.environment.name contains "docs" %}<span class="typeLabel typeLabel${escapeHtml(type)}">${escapeHtml(String(type).toUpperCase())}</span>${branchLabel}{% endif %}<i class="${contentTriangleClass}" aria-hidden="true"></i><br><span class="font2">${preview}</span></${resultTag}><span class="ev-search-details" id="${escapeHtml(data.results[i].id)}details" role="tooltip" hidden>${tooltip}</span></span>
+                    const vote = `<button type="button" class="vote" id="${escapeHtml(data.results[i].id)}up" aria-pressed="false" aria-label="Like: ${escapeHtml(cleanTitle)}">${evIcons.svg("thumb-up")}</button>`;
+                    showItems.push(`<li class="ev-search-result"><span class="trigger-details searchResult"><${resultTag} aria-describedby="${escapeHtml(data.results[i].id)}details" class="aWithoutUnderline ev-search-item search-list-item"${linkAttribute}
+                    id="${escapeHtml(data.results[i].id)}site">${evIcons.svg("align-left")}
+                    <span class="font1 searchResultTitle {% if site.environment.name contains "docs" %}${branchClass}{% endif %}">&nbsp;${title}</span>{% if site.environment.name contains "docs" %}<span class="typeLabel typeLabel${escapeHtml(type)}">${escapeHtml(String(type).toUpperCase())}</span>${branchLabel}{% endif %}${contentTriangleIcon}<br><span class="font2">${preview}</span></${resultTag}><span class="ev-search-details" id="${escapeHtml(data.results[i].id)}details" role="tooltip" hidden>${tooltip}</span></span>
                     ${vote}</li>`);
                 }
 

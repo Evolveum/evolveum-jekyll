@@ -113,7 +113,8 @@ module Evolveum
             root = navtree.find(currentPageUrl)&.sidebar_root
             return render_top_level(navtree, currentPageUrl) if root == nil
             s = StringIO.new
-            s << '<p class="ev-sidebar-home"><a href="/"><i class="fa-solid fa-house" aria-hidden="true"></i>Documentation home</a></p>'
+            home_icon = defined?(Evolveum::SvgIcons) ? Evolveum::SvgIcons.svg('home') : '<i class="fa-solid fa-house" aria-hidden="true"></i>'
+            s << "<p class=\"ev-sidebar-home\"><a href=\"/\">#{home_icon}Documentation home</a></p>"
             s << '<p class="ev-sidebar-title" id="navtree-title">'
             if root.active?(currentPageUrl)
                 s << "<a href=\"#{root.url}\" aria-current=\"page\">#{root.label}</a>"

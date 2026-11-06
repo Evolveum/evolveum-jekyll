@@ -37,7 +37,7 @@ $(document).ready(async function() {
     let currentZoomScale = 0;
 
     // Enumerate all SVGs in the page and convert them to images for better lightbox support
-    const svgs = document.querySelectorAll('svg');
+    const svgs = document.querySelectorAll('#main-content svg:not([aria-hidden="true"])');
 
     let encode64 = function(bytes) {
         const binString = Array.from(bytes, (byte) =>
