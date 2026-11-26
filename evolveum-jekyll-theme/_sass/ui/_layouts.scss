@@ -32,6 +32,11 @@ h1.logo-title {
   overflow-wrap: anywhere;
 }
 
+.admonitionblock > table {
+  width: 100%;
+  table-layout: fixed;
+}
+
 .admonitionblock > table :is(td.content, td.icon) {
   color: var(--ev-color-text);
 }

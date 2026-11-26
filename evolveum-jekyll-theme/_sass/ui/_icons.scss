@@ -26,6 +26,12 @@
   vertical-align: -0.125em;
 }
 
+.ev-fa {
+  width: auto;
+  fill: currentColor;
+  stroke: none;
+}
+
 .ev-icon--filled {
   fill: currentColor;
 }
@@ -55,10 +61,6 @@
   font-size: 3em;
 }
 
-#navtree-toggle[aria-expanded="true"] .ev-icon {
-  transform: rotate(180deg);
-}
-
 .ovalSearch[aria-pressed="false"] :is(i, .ev-icon) {
   display: none;
 }
@@ -76,10 +78,4 @@ ul.checklist li > p:first-child > .ev-icon:first-child {
 
 #search-modal .vote.on .ev-icon {
   fill: #0096ff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #navtree-toggle .ev-icon {
-    transition: none;
-  }
 }

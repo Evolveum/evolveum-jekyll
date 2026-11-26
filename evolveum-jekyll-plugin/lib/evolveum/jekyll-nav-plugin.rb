@@ -360,11 +360,16 @@ module Evolveum
         def self.construct(site)
             navtree = Evolveum::Nav.new(nil)
             site.pages.each do |page|
+                next unless html_page?(page)
                 nav = navtree.index_page(page)
                 #puts("  [C] #{nav.url}: #{nav.title}")
             end
             navtree.recomputeTree(primary_urls(site))
             return navtree
+        end
+
+        def self.html_page?(page)
+            page.output_ext == ".html"
         end
 
         def self.primary_urls(site)
@@ -491,6 +496,7 @@ module Evolveum
 
         def update(site)
             site.pages.each do |page|
+                next unless Nav.html_page?(page)
                 nav = index_page(page)
                 #puts("  [U] #{nav.url}: #{nav.title}")
             end

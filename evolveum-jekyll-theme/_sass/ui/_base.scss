@@ -89,6 +89,10 @@ a {
     margin-bottom: 1em;
   }
 
+  :not(pre) > code {
+    font-size: 0.875em;
+  }
+
   a[href]:not(.btn, .nav-link),
   .ev-link-button {
     color: var(--ev-color-link);
@@ -131,11 +135,13 @@ a {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {

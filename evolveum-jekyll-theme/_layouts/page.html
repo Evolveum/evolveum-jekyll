@@ -3,7 +3,7 @@ layout: default
 ---
 
 {%- capture page_toc %}{{ content | page_toc }}{% endcapture %}
-<div class="ev-layout ev-layout--aside{% if page_toc != "" %} ev-layout--toc{% endif %}">
+<div class="ev-layout{% if page.aside != false %} ev-layout--aside{% if page_toc != "" %} ev-layout--toc{% endif %}{% endif %}">
     {% include sidebar.html %}
     <main id="main-content" tabindex="-1">
         <nav aria-label="Breadcrumb">{% breadcrumbs %}</nav>
@@ -11,7 +11,7 @@ layout: default
         {% if page.logo-title %}
         <h1 class="logo-title"><img src="{{page.logo-title}}" alt="{{ page.title | escape }}" /></h1>{% else %}
         <h1>{% if page.name contains ".adoc" %}{{ page.title }}{% else %}{{ page.title | escape }}{% endif %}</h1>{% endif %} {% if page.author %}<address class="author" rel="author">{{ page.author }}</address>{% endif %} {% if page.lastModificationDate %}
-        <div class="page-meta">Last modified {{ page.lastModificationDate | date: "%d %b %Y %H:%M %Z" }}</div>{% endif %} {% include page-warnings.html %} {% if page.toc %}
+        <div class="page-meta">Last modified {{ page.lastModificationDate | date: "%d %b %Y %H:%M %Z" }}</div>{% endif %} {% include page-warnings.html %} {% if page_toc != "" %}{{ page_toc | page_toc_box }}{% elsif page.toc %}
         <nav class="toc-{{page.toc}}" aria-labelledby="toc-title">
             <h2 id="toc-title" class="ev-toc-title">Table of Contents</h2>
             {{ page.document | tocify_asciidoc }}

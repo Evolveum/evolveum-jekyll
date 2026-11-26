@@ -48,6 +48,17 @@ module Evolveum
             s << '</ul></nav>'
             s.string
         end
+
+        PAGE_TOC_LIST = /<ul>.*<\/ul>/m
+
+        def page_toc_box(toc)
+            list = toc.to_s[PAGE_TOC_LIST]
+            return '' unless list
+            icon = defined?(Evolveum::SvgIcons) ? Evolveum::SvgIcons.svg('chevron-down', classes: ['ev-disclosure__icon']) : ''
+            '<details class="ev-page-toc-box ev-disclosure">' \
+                "<summary class=\"ev-disclosure__summary\">On this page#{icon}</summary>" \
+                "<nav class=\"ev-page-toc ev-disclosure__panel\" aria-label=\"On this page\">#{list}</nav></details>"
+        end
     end
 
 end

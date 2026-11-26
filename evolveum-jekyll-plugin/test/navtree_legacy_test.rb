@@ -20,6 +20,14 @@ class NavtreeLegacyTest < Minitest::Test
     assert_includes html, 'href="/midpoint/release/"'
   end
 
+  def test_non_html_pages_not_in_tree
+    tree = build_tree(BASE_PAGES.merge("/assets/css/ui.css" => {}, "/sitemap.xml" => {}))
+    assert_nil tree.find("/assets/")
+    assert_nil tree.find("/assets/css/ui.css")
+    assert_nil tree.find("/sitemap.xml")
+    assert_empty tree.uninitializedStubs.map(&:url).grep(%r{^/assets/})
+  end
+
   def test_legacy_snapshot
     html = render_tag("navtree", @tree, "/midpoint/guides/a/")
     assert_equal LEGACY_SNAPSHOT, html

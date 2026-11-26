@@ -46,3 +46,37 @@ $ev-table: ":is(table.tableblock, table.table):not(.frame-none, .grid-none, .roa
     background-color: var(--ev-table-stripe-bg);
   }
 }
+
+.ev-scroll-shadow {
+  --ev-scroll-shadow: hsl(210, 45%, 31%);
+  --ev-scroll-shadow-size: min(1rem, 5dvi);
+
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    z-index: 2;
+    inline-size: var(--ev-scroll-shadow-size);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 222ms ease-out;
+  }
+
+  &::before {
+    inset-inline-start: 0;
+    background: linear-gradient(to right, var(--ev-scroll-shadow) -100%, transparent);
+  }
+
+  &::after {
+    inset-inline-end: 0;
+    background: linear-gradient(to left, var(--ev-scroll-shadow) -100%, transparent);
+  }
+
+  &[data-ev-more-start]::before,
+  &[data-ev-more-end]::after {
+    opacity: 1;
+  }
+}

@@ -68,4 +68,27 @@ class PageTocTest < Minitest::Test
     html = toc('<h2 class="x" id="a">A</h2><h2 id="b">B</h2>')
     assert_includes html, 'href="#a"'
   end
+
+  def box(html)
+    Liquid::Template.parse("{{ html | page_toc | page_toc_box }}").render!("html" => html)
+  end
+
+  def test_box_wraps_list_in_details
+    html = box('<h2 id="a">A</h2><h3 id="a1">A1</h3><h2 id="b">B</h2>')
+    assert html.start_with?('<details class="ev-page-toc-box ev-disclosure">')
+    assert_includes html, '<summary class="ev-disclosure__summary">'
+    assert_includes html, 'On this page'
+    assert_includes html, '<nav class="ev-page-toc ev-disclosure__panel" aria-label="On this page">'
+    assert_includes html, '<li><a href="#a">A</a><ul><li><a href="#a1">A1</a></li></ul></li>'
+    assert html.end_with?('</nav></details>')
+  end
+
+  def test_box_has_no_ids
+    html = box('<h2 id="a">A</h2><h2 id="b">B</h2>')
+    refute_match(/\sid="/, html)
+  end
+
+  def test_box_empty_when_toc_empty
+    assert_equal "", box('<h2 id="a">A</h2>')
+  end
 end

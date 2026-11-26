@@ -1,11 +1,10 @@
 (function() {
-  const toc = document.querySelector(".ev-page-toc");
-  if (!toc || !("IntersectionObserver" in window)) {
+  if (!("IntersectionObserver" in window)) {
     return;
   }
 
   const entries = [];
-  toc.querySelectorAll('a[href^="#"]').forEach(function(link) {
+  document.querySelectorAll('.ev-page-toc a[href^="#"]').forEach(function(link) {
     const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
     if (heading) {
       entries.push({ link: link, heading: heading });
@@ -17,10 +16,23 @@
 
   const visible = new Set();
 
-  function setCurrent(link) {
+  function keepVisible(link) {
+    const list = link.closest(".ev-aside .ev-page-toc > ul");
+    if (!list || list.scrollHeight <= list.clientHeight) {
+      return;
+    }
+    const linkBox = link.getBoundingClientRect();
+    const listBox = list.getBoundingClientRect();
+    if (linkBox.top < listBox.top || linkBox.bottom > listBox.bottom) {
+      list.scrollTop += linkBox.top - listBox.top - list.clientHeight / 3;
+    }
+  }
+
+  function setCurrent(heading) {
     entries.forEach(function(entry) {
-      if (entry.link === link) {
+      if (entry.heading === heading) {
         entry.link.setAttribute("aria-current", "true");
+        keepVisible(entry.link);
       } else {
         entry.link.removeAttribute("aria-current");
       }
@@ -41,11 +53,13 @@
       return visible.has(entry.heading);
     });
     if (current) {
-      setCurrent(current.link);
+      setCurrent(current.heading);
     }
   }, { rootMargin: "-" + headerHeight + "px 0px -70% 0px" });
 
-  entries.forEach(function(entry) {
-    observer.observe(entry.heading);
+  new Set(entries.map(function(entry) {
+    return entry.heading;
+  })).forEach(function(heading) {
+    observer.observe(heading);
   });
 })();

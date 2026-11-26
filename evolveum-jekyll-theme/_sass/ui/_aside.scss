@@ -2,7 +2,7 @@
   margin-top: var(--ev-space-3);
 
   .ev-page-toc,
-  .ev-page-actions__meta {
+  .ev-aside__meta {
     display: none;
   }
 }
@@ -46,33 +46,44 @@
 
 .ev-page-toc {
   > ul {
-    padding-left: 0.5rem;
+    line-height: 1.3;
   }
 
   a {
+    padding: 0.3125rem 0;
     overflow-wrap: anywhere;
   }
 
   li ul {
     margin-left: 0.25rem;
-    padding-left: calc(0.75rem - 1px);
-    border-left: 1px solid var(--ev-color-guide);
+    padding-left: calc(0.5rem - 1px);
+    border-left: 1px solid var(--ev-color-tree-line);
+    transition: border-color 0.2s ease;
+
+    &:hover:not(:has(ul:hover)) {
+      border-left-color: var(--ev-color-tree-line-hover);
+    }
   }
 
   a[aria-current="true"] {
     position: relative;
     color: var(--ev-color-text);
+    font-weight: 600;
 
     &::before {
       content: "";
       position: absolute;
-      top: calc(0.25rem + 0.2em);
-      left: -0.75rem;
+      top: calc(0.3125rem + 0.1em);
+      left: calc(-0.5rem - 1px);
       width: 3px;
       height: 1.1em;
       background-color: var(--ev-color-link);
     }
   }
+}
+
+.ev-page-toc-box {
+  margin: var(--ev-space-3) 0 var(--ev-space-4);
 }
 
 .ev-page-actions {
@@ -124,12 +135,13 @@
   }
 }
 
-.ev-page-actions__meta {
-  padding: 0.25rem 0;
+.ev-aside__meta {
+  margin: var(--ev-space-4) 0 0;
   color: var(--ev-color-text-muted);
+  font-size: var(--ev-font-size-base);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1200px) {
   .ev-layout > .ev-sidebar {
     grid-row: 1 / span 2;
   }
@@ -150,15 +162,40 @@
       max-height: calc(100vh - var(--ev-header-height));
       padding-block: var(--ev-space-3);
       padding-inline-start: var(--ev-space-3);
+      display: flex;
+      flex-direction: column;
       overflow-y: auto;
       scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
 
-      .ev-page-toc {
-        display: block;
+      &:hover,
+      &:focus-within {
+        scrollbar-color: #c1c1c1 transparent;
       }
 
-      .ev-page-actions__meta {
-        display: list-item;
+      > * {
+        flex: none;
+      }
+
+      > .ev-page-toc {
+        display: flex;
+        flex-direction: column;
+        flex: 0 1 auto;
+        min-height: 8rem;
+
+        > ul {
+          flex: 1 1 auto;
+          min-height: 0;
+          margin-left: calc(-0.5rem - 1px);
+          padding-left: calc(0.5rem + 1px);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scrollbar-width: thin;
+        }
+      }
+
+      .ev-aside__meta {
+        display: block;
       }
 
       > .ev-page-actions:first-child {
@@ -173,7 +210,7 @@
     }
   }
 
-  .ev-layout--toc main nav[class^="toc-"] {
+  .ev-layout--toc .ev-page-toc-box {
     display: none;
   }
 }

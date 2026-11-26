@@ -3,14 +3,14 @@ require "tmpdir"
 require "jekyll"
 require "evolveum/jekyll-nav-plugin"
 
-FakePage = Struct.new(:url, :data)
+FakePage = Struct.new(:url, :data, :output_ext)
 FakeSite = Struct.new(:pages, :data, :config)
 
 SECTION_CONFIG = { "navigation" => { "sidebar" => "section" } }.freeze
 
 module NavTestHelpers
   def build_site(pages_spec, navbar: [], config: {})
-    pages = pages_spec.map { |url, data| FakePage.new(url, data.dup) }
+    pages = pages_spec.map { |url, data| FakePage.new(url, data.dup, url.end_with?("/") || url.end_with?(".html") ? ".html" : File.extname(url)) }
     FakeSite.new(pages, { "navbar" => navbar }, config)
   end
 

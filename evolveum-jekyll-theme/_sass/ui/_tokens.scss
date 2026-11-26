@@ -16,6 +16,8 @@
   --ev-color-bg-subtle: #f8f8f8;
   --ev-color-separator: rgba(130, 130, 130, 0.1);
   --ev-color-guide: rgba(130, 130, 130, 0.25);
+  --ev-color-tree-line: rgba(130, 130, 130, 0.15);
+  --ev-color-tree-line-hover: rgba(130, 130, 130, 0.55);
 
   --ev-button-radius: 0.5rem;
   --ev-button-primary-bg: var(--ev-color-alpha-01);
@@ -67,6 +69,13 @@
   --ev-focus-width: 3px;
   --ev-focus-offset: 2px;
   --ev-z-skip-link: 1000;
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --ev-wrapper: min(100rem, 90dvw);
+    --ev-aside-width: 24.5rem;
+  }
 }
 
 @supports (color: color-mix(in srgb, red, blue)) {

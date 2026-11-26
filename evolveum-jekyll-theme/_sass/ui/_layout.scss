@@ -26,7 +26,7 @@ body {
   padding-top: var(--ev-space-3);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1200px) {
   .ev-layout {
     display: grid;
     grid-template-columns: var(--ev-sidebar-width) minmax(0, 1fr);
