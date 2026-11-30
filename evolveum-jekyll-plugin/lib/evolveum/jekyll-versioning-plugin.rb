@@ -34,7 +34,7 @@ module VersionReader
       if ver['docsBranch'] != nil && ver['docsDisplayBranch']
         #puts("version" + ver['docsBranch'])
         if ver['endOfSupport'] != nil && Date.parse(ver['endOfSupport']) < Date.today
-          actVer = "deprecated"
+          actVer = "deprecated#{ver['docsBranch'].gsub("docs/","")}"
           @config['deprecatedVersionsWhDocs'].push(ver['docsBranch'].gsub("docs/",""))
         else
           versions.push(ver['version'].to_s)
