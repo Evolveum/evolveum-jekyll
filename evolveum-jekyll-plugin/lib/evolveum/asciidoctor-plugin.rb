@@ -180,16 +180,9 @@ module Evolveum
         name_positional_attributes 'linktext'
 
         def parseFragment(target)
-            targetPath = target
-            fragmentSuffix = ""
-            if target.start_with?('#')
-                targetPath = nil
-                fragmentSuffix = target
-            elsif target.include?('#')
-                targetPath = target[0 .. target.rindex('#')-1]
-                fragmentSuffix = target[target.rindex('#')..-1]
-            end
-            return targetPath, fragmentSuffix
+            targetPath, delimiter, fragment = target.partition('#')
+            targetPath = nil if target.start_with?('#')
+            return targetPath, delimiter + fragment
         end
 
         def addFragmentSuffix(path, fragmentSuffix)
@@ -200,7 +193,17 @@ module Evolveum
             end
         end
 
-        def createLink(targetUrl, parent, attrs, defaultLinkText, role = nil)
+        def appendQuery(targetUrl, query)
+            return targetUrl if query.nil? || query.empty?
+
+            targetPath, fragmentSuffix = parseFragment(targetUrl)
+            path, _, existingQuery = targetPath.to_s.partition('?')
+            separator = existingQuery.empty? ? '' : '&'
+            "#{path}?#{existingQuery}#{separator}#{query}#{fragmentSuffix}"
+        end
+
+        def createLink(targetUrl, parent, attrs, defaultLinkText, role = nil, queryparam = nil)
+            targetUrl = appendQuery(targetUrl, queryparam)
             if attrs['linktext'] == nil || attrs['linktext'].strip.empty?
                 linktext = defaultLinkText
             else
@@ -248,17 +251,19 @@ module Evolveum
         end
 
 
-        def processXRefLink(parent, target, attrs)
-            #    puts "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXREF -------> Processing #{parent} #{targetFile} #{attrs}"
 
+        def processXRefLink(parent, target, attrs, ignoreBrokenLinks = false, queryparam = nil)
+            #    puts "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXREF -------> Processing #{parent} #{targetFile} #{attrs}"
+            target_with_queryparam = appendQuery(target, queryparam)
             targetPath, fragmentSuffix = parseFragment(target)
             sourceFile = parent.document.attributes["docfile"]
 
             if targetPath == nil
                 # document-local link, use as is
-                return (create_anchor parent, attrs['linktext'], type: :link, target: target).convert
+                return (create_anchor parent, attrs['linktext'], type: :link, target: target_with_queryparam).convert
             end
 
+            targetPath, _, existingQuery = targetPath.partition('?')
             targetPath = CGI.unescapeHTML(targetPath)
 
             targetPage = findPageByTarget(parent.document, targetPath)
@@ -270,6 +275,13 @@ module Evolveum
                 # No page. But there still may be a plain file (e.g. a PDF file)
                 fileUrl = findFileByTarget(parent.document, targetPath)
                 if fileUrl == nil
+                    if ignoreBrokenLinks
+                        if attrs['linktext'] != nil && !attrs['linktext'].strip.empty?
+                          return (create_anchor parent, attrs['linktext'], type: :link, target: target_with_queryparam).convert
+                        else
+                          return (create_anchor parent, "link", type: :link, target: target_with_queryparam).convert
+                        end
+                    end
                     ignore = false
                     if ignoreLinkBreak?(parent, targetPath)
                         Jekyll.logger.debug("Ignoring broken link xref:#{target} in #{sourceFile}")
@@ -279,14 +291,15 @@ module Evolveum
                         pageRedirect = findPageRedirect(targetPath, fragmentSuffix)
                         if pageRedirect != nil
                             Jekyll.logger.warn("DEPRECATED LINK xref:#{target} -> #{pageRedirect['url']} in #{sourceFile}")
+                            redirectUrl = appendQuery(pageRedirect['url'], existingQuery)
                             if attrs['linktext'] == nil || attrs['linktext'].strip.empty?
                                 linktext = (pageRedirect['title'] != nil ? pageRedirect['title'] : "link")
                                 if linktext == "link"
                                   Jekyll.logger.error("NO linktext ATTRIBUTE IN BROKEN LINK xref:#{target} in #{sourceFile}")
                                 end
-                                return createLink(pageRedirect['url'], parent, attrs, linktext)
+                                return createLink(redirectUrl, parent, attrs, linktext, nil, queryparam)
                             else
-                                return createLink(pageRedirect['url'], parent, attrs, attrs['linktext'])
+                                return createLink(redirectUrl, parent, attrs, attrs['linktext'], nil, queryparam)
                             end
                         end
                         Jekyll.logger.error("BROKEN LINK xref:#{target} in #{sourceFile}")
@@ -296,15 +309,16 @@ module Evolveum
                         if (!ignore)
                             Jekyll.logger.error("NO linktext ATTRIBUTE IN BROKEN LINK xref:#{target} in #{sourceFile}")
                         end
-                        return (create_anchor parent, "link", type: :link, target: target).convert
+                        return (create_anchor parent, "link", type: :link, target: target_with_queryparam).convert
                     else
-                        return (create_anchor parent, attrs['linktext'], type: :link, target: target).convert
+                        return (create_anchor parent, attrs['linktext'], type: :link, target: target_with_queryparam).convert
                     end
                 else
-                    createLink(target, parent, attrs, fileUrl)
+                    createLink(target, parent, attrs, fileUrl, nil, queryparam)
                 end
             else
-                createLink(addFragmentSuffix(targetPage.url,fragmentSuffix), parent, attrs, targetPage.data['title'])
+                targetUrl = addFragmentSuffix(targetPage.url, fragmentSuffix)
+                createLink(appendQuery(targetUrl, existingQuery), parent, attrs, targetPage.data['title'], nil, queryparam)
             end
         end
     end
@@ -624,39 +638,43 @@ module Evolveum
 
             if (!document_path.include?("/midpoint/reference/") || document_path.include?("midpoint/reference/index.html"))
                 if (!target.include?("/midpoint/reference/"))
-                    processXRefLink(parent, target, attrs)
+                    processXRefLink(parent, target, attrs, false)
                 elsif (target.match?(negativeLookAhead))
                     if document_path.match?(/\/midpoint\/release\/.+/)
-                        parentVer = document_path.split("/")[4]
+                        parentVer = document_path.split("/midpoint/release/")[1].split("/")[0]
                         if (VersionReader.get_config_value('releaseDocsVerMap').key?(parentVer))
                             replaceVersion = VersionReader.get_config_value('releaseDocsVerMap')[parentVer].to_s
-                            editedTarget = target.gsub("/midpoint/reference/", "/midpoint/reference/#{replaceVersion}/")
-                            processXRefLink(parent, editedTarget, attrs)
+                            if replaceVersion.start_with?("deprecated")
+                              processXRefLink(parent, target.sub("/midpoint/reference/", "/midpoint/reference/#{VersionReader.get_config_value('defaultBranch')}/"), attrs, true, "original-version=#{replaceVersion.gsub("deprecated", "")}")
+                            else
+                              editedTarget = target.gsub("/midpoint/reference/", "/midpoint/reference/#{replaceVersion}/")
+                              processXRefLink(parent, editedTarget, attrs, false)
+                            end
                         else
-                            processXRefLink(parent, target.gsub("/midpoint/reference/", "/midpoint/reference/#{VersionReader.get_config_value('defaultBranch')}/"), attrs)
+                            processXRefLink(parent, target.gsub("/midpoint/reference/", "/midpoint/reference/#{VersionReader.get_config_value('defaultBranch')}/"), attrs, false)
                         end
                     else
-                        processXRefLink(parent, target.gsub("/midpoint/reference/", "/midpoint/reference/#{VersionReader.get_config_value('defaultBranch')}/"), attrs)
+                        processXRefLink(parent, target.gsub("/midpoint/reference/", "/midpoint/reference/#{VersionReader.get_config_value('defaultBranch')}/"), attrs, false)
                     end
                 else
                     Jekyll.logger.warn("Specific midpoint version included in link xref:#{target} in #{document_path}")
-                    processXRefLink(parent, target, attrs)
+                    processXRefLink(parent, target, attrs, false)
                 end
             else
                 if (!target.include?("/midpoint/reference/"))
-                    processXRefLink(parent, target, attrs)
+                    processXRefLink(parent, target, attrs, false)
                 elsif (target.match?(negativeLookAhead))
                     currentPage = findCurrentPage(parent.document)
                     version = currentPage.data['midpointBranchSlug']
-                    processXRefLink(parent, target.gsub("/midpoint/reference/", "/midpoint/reference/#{version}/"), attrs)
+                    processXRefLink(parent, target.gsub("/midpoint/reference/", "/midpoint/reference/#{version}/"), attrs, false)
                 else
                     Jekyll.logger.warn("Specific midpoint version included in link xref:#{target} in #{document_path}")
-                    processXRefLink(parent, target, attrs)
+                    processXRefLink(parent, target, attrs, false)
                 end
                 #currentPage = findCurrentPage(parent.document)S
             end
         else
-            processXRefLink(parent, target, attrs)
+            processXRefLink(parent, target, attrs, false)
         end
       end
     end
@@ -668,7 +686,20 @@ module Evolveum
         name_positional_attributes 'linktext'
 
         def process(parent, target, attrs)
-            processXRefLink(parent, target, attrs)
+            # If the specified version is deprecated we still want to replace it with the default branch version.
+            if jekyllEnvironment().include?("docs")
+                reference = target.match(%r{\A/midpoint/reference/([^/?#]+)(?:/|(?=[?#]|\z))})
+                deprecatedBranches = VersionReader.get_config_value('deprecatedVersionsWhDocs')
+                if reference && deprecatedBranches&.include?(reference[1])
+                    defaultBranch = VersionReader.get_config_value('defaultBranch')
+                    target = target.sub(reference[0], "/midpoint/reference/#{defaultBranch}/")
+                    processXRefLink(parent, target, attrs, true, "original-version=#{reference[1]}")
+                else
+                    processXRefLink(parent, target, attrs, false)
+                end
+            else
+                processXRefLink(parent, target, attrs, false)
+            end
         end
     end
 
