@@ -110,11 +110,12 @@ function showMenu() {
     var parent = codeSnippets[0].parentNode;
     parent.insertBefore(myGroupSnippet, codeSnippets[1]);
 
-    var myUl = document.createElement("ul");
-    myUl.className = "nav nav-tabs";
+    var myUl = document.createElement("div");
+    myUl.className = "ev-tabs";
+    myUl.setAttribute("role", "group");
+    myUl.setAttribute("aria-label", "Code language");
     myGroupSnippet.appendChild(myUl);
 
-    var dLi = []; // Array of Li objects.
     var dA = []; // Array of A objects.
 
     for (var i = 0; i < codeSnippets.length; i++) {
@@ -125,23 +126,13 @@ function showMenu() {
             colistEl.style.display = 'none';
         }
 
-        var LiO = document.createElement("li");
-        LiO.className = "nav-item";
-
-        myUl.appendChild(LiO);
-        var AO = document.createElement("a");
-
-        if (i == 0) {
-            AO.className = "nav-link active";
-        } else {
-            AO.className = "nav-link";
-        }
-
+        var AO = document.createElement("button");
+        AO.type = "button";
+        AO.className = "ev-tabs__tab";
+        AO.setAttribute("aria-pressed", String(i == 0));
         AO.innerText = languageNames[i].toUpperCase();
-        AO.style.cursor = "pointer";
 
-        LiO.appendChild(AO);
-        dLi.push(LiO);
+        myUl.appendChild(AO);
         dA.push(AO);
 
     }
@@ -150,12 +141,9 @@ function showMenu() {
     dA.forEach(function(currentValue, index) {
         currentValue.addEventListener('click', function() {
 
-            let others = myUl.getElementsByClassName("nav-link active");
-            for (let j in others) {
-                others[j].className = "nav-link";
-            }
-
-            currentValue.className = "nav-link active";
+            dA.forEach(function(other) {
+                other.setAttribute("aria-pressed", String(other === currentValue));
+            });
             codeDiv.innerHTML = reservedCodeSnippets[index].innerHTML;
             // Append callout list HTML if it exists (clean copy without inline styles)
             if (reservedColistHTML[index]) {

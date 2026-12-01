@@ -1,5 +1,5 @@
 html {
-    scroll-padding-top: calc( 69px + 0.5rem);
+    scroll-padding-top: calc(var(--ev-header-height, 69px) + 0.5rem);
     /* Offset for navbar, used for anchor links woth hashes */
 }
 
@@ -13,88 +13,19 @@ p {
     }
 }
 
-// NAVBAR
-nav.navbar {
-    border-bottom: 1px solid $separator-line-color;
-}
-
-.navbar-fixed {
-    overflow: hidden;
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background-color: $white !important;
-    z-index: 99;
-}
-
 // NAVTREE
-@media (max-width: 768px) {
-    #navtree-toggle:hover {
-        cursor: pointer;
-        &::after {
-            transform: scaleX(1);
-        }
-    }
-    #navtree-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.78rem;
-        font-style: italic;
-        color: $gray-600;
-        margin-left: 1rem;
-        position: relative;
-        &::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background-color: currentColor;
-            transform: scaleX(0);
-            transition: transform 0.2s ease;
-        }
-        i {
-            margin-left: 0.25rem;
-            transition: transform 0.2s ease;
-        }
-    }
-}
-
-@media (min-width: 768px) {
-    #navtree-toggle {
-        display: none;
-    }
+@media (min-width: 1200px) {
     .navtree-fixed {
         overflow-y: auto;
         background: $white;
-        position: fixed;
-        top: 69px;
-        z-index: 99;
-        padding-top: 23px;
-        height: calc(100vh - 69px);
         scrollbar-color: #c1c1c1 transparent;
         scrollbar-width: none;
-    }
-    .content-left-margin {
-        margin-left: 25%;
     }
     .navtree-fixed:hover {
         scrollbar-width: thin;
     }
 }
 
-@media (min-width: 2048px) {
-    .navtree-column {
-        // Stop-gap measure for ridiculously wide browser windows.
-        // We need to figure something better in the future.
-        max-width: 32rem;
-    }
-    .content-left-margin {
-        margin-left: 32rem !important;
-    }
-}
 
 .navtree {
     list-style: none;
@@ -111,10 +42,10 @@ nav.navbar {
         list-style: none;
         padding-left: 1rem;
         text-indent: -1rem;
-        color: $navbar-light-active-color;
+        color: rgba(0, 0, 0, 0.9);
     }
     li.active>a {
-        color: $navbar-light-active-color;
+        color: rgba(0, 0, 0, 0.9);
     }
     ul {
         // deeper-level nodes
@@ -122,13 +53,11 @@ nav.navbar {
         padding-left: 0.5rem;
     }
     >ul {
-        // top-level nodes, we want it closer to margin
+        padding-left: 0;
+    }
+    >ul:not(:first-child) {
         padding-left: 0.5rem;
     }
-}
-
-.navbar-brand {
-    font-size: 1.75rem;
 }
 
 .breadcrumb-item>a {
@@ -227,7 +156,7 @@ div.page-meta {
 .synopsis-table {
     margin-top: 2rem;
     margin-bottom: 3rem;
-    border-bottom: $table-border-width solid $table-border-color;
+    border-bottom: 1px solid #dee2e6;
     th,
     td {
         padding-top: 0.5rem;
@@ -238,18 +167,10 @@ div.page-meta {
     }
 }
 
-.glossref {
-    font-style: italic;
-    color: $indigo;
-}
-
 .table.release-nav-table {
     margin-bottom: 0rem;
 }
 
-.nav.nav-tabs:has(.release-nav-table) {
-    margin-bottom: 2rem;
-}
 
 img {
     height: auto;

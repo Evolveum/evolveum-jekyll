@@ -127,7 +127,7 @@
             });
 
             if (contentStatus != "") {
-                contentTriangleClass = "fas fa-exclamation-triangle conditionTriangle LMDLelementTooltip"
+                contentTriangleClass = "fas fa-triangle-exclamation conditionTriangle LMDLelementTooltip"
             }
 
             let contentTypeRaw = fields.contentType;
@@ -161,7 +161,7 @@
         <td class="LMDLmessage">${commitMessage}</td></tr>
         <tr id="${rowId}header" class="LMDLexpandedHeaderRow"><td scope="row" class="tableCentered LMDLexpandedHeader LMDLexpandedCategory">Category</td>
         <td scope="row" class="tableCentered LMDLtooltipTh LMDLexpandedHeader LMDLexpandedImpactHeader" data-toggle="tooltip" data-html="true" 
-        title="<div><span>Extend to which the page had been modified</span><br><span><span class=&quot;LMDLimpactMajor&quot;>Major</span> - more than 30% of lines were edited</span><br><span><span class=&quot;LMDLimpactSignificant&quot;>Significant</span> - more than 10% and less than 30% of lines were edited</span><br><span><span class=&quot;LMDLimpactMinor&quot;>Minor</span> - less than 10% of lines were edited</span></div>">Impact of change&nbsp;<i style="font-size: 0.8rem;" class="fas fa-question-circle"></i></td>
+        title="<div><span>Extend to which the page had been modified</span><br><span><span class=&quot;LMDLimpactMajor&quot;>Major</span> - more than 30% of lines were edited</span><br><span><span class=&quot;LMDLimpactSignificant&quot;>Significant</span> - more than 10% and less than 30% of lines were edited</span><br><span><span class=&quot;LMDLimpactMinor&quot;>Minor</span> - less than 10% of lines were edited</span></div>">Impact of change&nbsp;<i style="font-size: 0.8rem;" class="fas fa-circle-question"></i></td>
         <td scope="row" class="tableCentered LMDLexpandedHeader LMDLexpandedAuthor">Author</td></tr>
         <tr id="${rowId}detail" class="LMDLexpandedDetailRow"><td scope="row" class="LMDLcategory${contentType} LMDLcategory LMDLexpandedDetail LMDLexpandedCategoryCell">${contentType.toUpperCase()}</td>
         <td class="tableCentered LMDLimpact${impactOfChange} LMDLimpact LMDLexpandedDetail LMDLexpandedImpactCell">${impactOfChange.toUpperCase()}</td>

@@ -1,0 +1,82 @@
+$ev-table: ":is(table.tableblock, table.table):not(.frame-none, .grid-none, .roadmap, .datatable-config)";
+
+#main-content #{$ev-table} {
+  border: 1px solid var(--ev-table-border);
+  border-collapse: collapse;
+  color: var(--ev-color-text);
+
+  > * > tr > :is(th, td) {
+    padding: var(--ev-space-2) var(--ev-space-3);
+    border: 1px solid var(--ev-table-border);
+    font-size: var(--ev-font-size-sm);
+    line-height: 1.3;
+    vertical-align: middle;
+
+    p {
+      font-size: inherit;
+      line-height: inherit;
+    }
+  }
+
+  > thead > tr > th {
+    border: 1px solid var(--ev-color-bg);
+    background-color: var(--ev-table-head-bg);
+    font-size: var(--ev-font-size-base);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  > thead > tr:first-child > th {
+    border-top-color: var(--ev-table-head-bg);
+  }
+
+  > thead > tr > th:first-child {
+    border-left-color: var(--ev-table-head-bg);
+  }
+
+  > thead > tr > th:last-child {
+    border-right-color: var(--ev-table-head-bg);
+  }
+
+  > thead > tr:last-child > th {
+    border-bottom-color: var(--ev-table-border);
+  }
+
+  > tbody > tr:nth-child(even) {
+    background-color: var(--ev-table-stripe-bg);
+  }
+}
+
+.ev-scroll-shadow {
+  --ev-scroll-shadow: hsl(210, 45%, 31%);
+  --ev-scroll-shadow-size: min(1rem, 5dvi);
+
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    z-index: 2;
+    inline-size: var(--ev-scroll-shadow-size);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 222ms ease-out;
+  }
+
+  &::before {
+    inset-inline-start: 0;
+    background: linear-gradient(to right, var(--ev-scroll-shadow) -100%, transparent);
+  }
+
+  &::after {
+    inset-inline-end: 0;
+    background: linear-gradient(to left, var(--ev-scroll-shadow) -100%, transparent);
+  }
+
+  &[data-ev-more-start]::before,
+  &[data-ev-more-end]::after {
+    opacity: 1;
+  }
+}
