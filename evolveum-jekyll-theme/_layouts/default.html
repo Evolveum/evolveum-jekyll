@@ -47,11 +47,24 @@
         <script src="/assets/js/evolveum/scroll-regions.js"></script>
         <!--- <script src="/assets/js/evolveum/rag-test.js"></script> --->
 
-        <script type="text/x-mathjax-config">
-            MathJax.Hub.Config({ messageStyle: "none", tex2jax: { inlineMath: [["\\(","\\)"]], displayMath: [["\\[","\\]"]], ignoreClass: "nostem|nolatexmath" }, asciimath2jax: { delimiters: [["\\$","\\$"]], ignoreClass: "nostem|noasciimath" }, TeX: { equationNumbers:
-            { autoNumber: "AMS" } } });
+        <script>
+            window.MathJax = {
+                loader: { load: ['input/asciimath'] },
+                tex: {
+                    inlineMath: [['\\(', '\\)']],
+                    displayMath: [['\\[', '\\]']],
+                    processEscapes: false,
+                    tags: 'ams'
+                },
+                asciimath: { delimiters: [['\\$', '\\$']] },
+                options: { ignoreHtmlClass: 'nostem' },
+                output: {
+                    font: 'mathjax-newcm',
+                    fontPath: '/assets/js/mathjax/fonts/mathjax-newcm-font'
+                }
+            };
         </script>
-        <script src="/assets/js/mathjax/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+        <script defer src="/assets/js/mathjax/tex-mml-chtml.js"></script>
 
         {% for script in page.scripts %}
         <script src="/assets/scripts/{{ script }}"></script>
