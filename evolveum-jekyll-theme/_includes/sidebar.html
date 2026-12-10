@@ -1,0 +1,10 @@
+    {%- assign section_nav = false -%}
+    {%- if site.navigation.sidebar == 'section' and page.nav_section_title -%}{%- assign section_nav = true -%}{%- endif %}
+    <details class="ev-sidebar ev-disclosure">
+        <summary class="ev-disclosure__summary">{% if section_nav %}{{ page.nav_section_title }} navigation{% else %}Navigation tree{% endif %}{% icon "chevron-down" class="ev-disclosure__icon" %}</summary>
+        <nav id="navtree-panel" class="navtree-fixed ev-disclosure__panel" {% if section_nav %}aria-labelledby="navtree-title"{% else %}aria-label="Documentation"{% endif %}>
+            <div class="navtree">
+                {% navtree %}
+            </div>
+        </nav>
+    </details>

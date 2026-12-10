@@ -1,0 +1,86 @@
+.highlight {
+  .c,
+  .ch,
+  .cd,
+  .cm,
+  .cpf,
+  .c1 {
+    color: var(--ev-code-comment);
+  }
+
+  .cp,
+  .cs,
+  .gh,
+  .go,
+  .gu,
+  .bp,
+  .w {
+    color: var(--ev-code-whitespace);
+  }
+
+  .m,
+  .mb,
+  .mf,
+  .mh,
+  .mi,
+  .il,
+  .mo,
+  .mx {
+    color: var(--ev-code-number);
+  }
+
+  .na,
+  .no,
+  .nv,
+  .vc,
+  .vg,
+  .vi,
+  .vm {
+    color: var(--ev-code-variable);
+  }
+
+  .nb {
+    color: var(--ev-code-builtin);
+  }
+
+  .sr {
+    color: var(--ev-code-regex);
+  }
+}
+
+div.page-meta {
+  color: var(--ev-color-text-muted);
+}
+
+.conum[data-value] {
+  background: var(--ev-color-text);
+}
+
+.listingblock code[data-lang]::before {
+  font-size: 0.75rem;
+  color: var(--ev-color-text-muted);
+  opacity: 1;
+}
+
+#main-content pre {
+  font-size: 0.875rem;
+  line-height: 1.25;
+  border-radius: 0;
+}
+
+#main-content pre:not(:has(table)) {
+  padding: 0.5rem;
+}
+
+#main-content .listingblock pre:has(> code[data-lang]) {
+  padding-block: 1.5rem;
+}
+
+#main-content :not(pre) > code {
+  color: inherit;
+}
+
+#main-content code a[href]:not(.btn, .nav-link),
+#main-content a[href]:not(.btn, .nav-link) code {
+  color: var(--ev-color-link-on-subtle);
+}

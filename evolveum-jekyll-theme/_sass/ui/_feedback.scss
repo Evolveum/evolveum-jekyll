@@ -1,0 +1,56 @@
+#pageEval {
+  margin-top: var(--ev-space-4);
+  font-size: var(--ev-font-size-base);
+}
+
+#helpfullPageText {
+  color: var(--ev-color-text);
+  font-weight: 600;
+}
+
+.siteReviewThumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ev-space-2);
+  margin-top: var(--ev-space-2);
+}
+
+button.siteReviewThumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: var(--ev-space-1) 0.8rem;
+  border: 1px solid var(--ev-button-secondary-border);
+  border-radius: var(--ev-button-radius);
+  color: var(--ev-button-secondary-text);
+  background-color: var(--ev-button-secondary-bg);
+  font: inherit;
+  font-size: var(--ev-font-size-sm);
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color 222ms, color 222ms, border-color 222ms;
+
+  &:is(:hover, :focus) {
+    border-color: var(--ev-button-hover-bg);
+    color: var(--ev-button-hover-text);
+    background-color: var(--ev-button-hover-bg);
+  }
+
+  &.on,
+  &[aria-pressed="true"] {
+    border-color: var(--ev-button-primary-bg);
+    color: var(--ev-button-primary-text);
+    background-color: var(--ev-button-primary-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.thanksFeedback {
+  display: block;
+  margin-top: var(--ev-space-2);
+  font-size: var(--ev-font-size-sm);
+}

@@ -1,0 +1,100 @@
+.ev-disclosure {
+  border: 1px solid var(--ev-color-guide);
+  border-radius: var(--ev-field-radius);
+  background-color: var(--ev-color-bg-subtle);
+}
+
+.ev-disclosure__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ev-space-2);
+  padding: var(--ev-space-2) var(--ev-space-3);
+  color: var(--ev-color-text);
+  font-size: var(--ev-font-size-base);
+  font-weight: 600;
+  line-height: var(--ev-line-height);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.ev-disclosure__icon {
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.ev-disclosure[open] .ev-disclosure__icon {
+  transform: rotate(180deg);
+}
+
+.ev-disclosure__panel {
+  padding: 0 var(--ev-space-3) var(--ev-space-2);
+  font-size: var(--ev-font-size-sm);
+  line-height: 1.4;
+}
+
+@supports selector(::details-content) {
+  .ev-disclosure::details-content {
+    height: 0;
+    overflow: hidden;
+    interpolate-size: allow-keywords;
+    transition:
+      height 0.35s ease,
+      content-visibility 0.35s allow-discrete;
+  }
+
+  .ev-disclosure[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-disclosure::details-content,
+  .ev-disclosure__icon {
+    transition: none;
+  }
+}
+
+#main-content details:not(.ev-disclosure) > summary {
+  position: relative;
+  display: block;
+  padding-inline-start: 1em;
+  font-size: var(--ev-fz-h5);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+
+#main-content details:not(.ev-disclosure) > summary::-webkit-details-marker {
+  display: none;
+}
+
+#main-content details:not(.ev-disclosure) > summary::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.5em;
+  inset-inline-start: 0;
+  inline-size: 0.4em;
+  block-size: 0.4em;
+  border-right: 0.12em solid var(--ev-color-link);
+  border-bottom: 0.12em solid var(--ev-color-link);
+  transform: rotate(-45deg) translateY(-0.125rem);
+  transform-origin: center;
+  transition: transform 222ms ease-out;
+}
+
+#main-content details:not(.ev-disclosure)[open] > summary::before {
+  transform: rotate(45deg) translateX(-0.125rem) translateY(-0.125rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-content details:not(.ev-disclosure) > summary::before {
+    transition: none;
+  }
+}
