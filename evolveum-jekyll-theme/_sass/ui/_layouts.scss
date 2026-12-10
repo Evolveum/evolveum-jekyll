@@ -1,0 +1,90 @@
+@media (max-width: 575.98px) {
+  img.personal-photo {
+    float: none;
+    display: block;
+    width: 50%;
+    margin: 0 0 1rem;
+  }
+}
+
+.ev-myth-logo {
+  float: right;
+}
+
+h1.logo-title {
+  margin-top: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.ev-funding-logo {
+  max-width: 100%;
+  height: auto;
+  max-height: 100px;
+}
+
+.synopsis-table td {
+  overflow-wrap: anywhere;
+}
+
+.admonitionblock td.content,
+.admonitionblock td.content code {
+  overflow-wrap: anywhere;
+}
+
+.admonitionblock > table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.admonitionblock > table :is(td.content, td.icon) {
+  color: var(--ev-color-text);
+}
+
+.ev-link-columns-intro {
+  padding-bottom: 1.5rem;
+}
+
+.ev-link-columns {
+  display: grid;
+  gap: 0 30px;
+  padding-bottom: 1.5rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.error-container .links li > :is(a, button) {
+  display: inline-block;
+  min-height: 1.5rem;
+}
+
+#main-content :is(.imageblock, .videoblock) {
+  margin-block: var(--ev-space-5);
+
+  > .title {
+    margin: var(--ev-space-2) 0 0;
+    font-size: var(--ev-font-size-sm);
+    line-height: 1.4;
+    text-align: center;
+  }
+}
+
+#main-content .imageblock:has(> .title) {
+  width: fit-content;
+  max-width: 100%;
+
+  &.text-center {
+    margin-inline: auto;
+  }
+}
+
+#main-content .videoblock:has(> .title) {
+  display: flex;
+  flex-direction: column;
+
+  > .title {
+    order: 1;
+  }
+}

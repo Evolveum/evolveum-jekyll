@@ -12,23 +12,53 @@
     {% endif %} {% if page.author %}
     <meta name="author" content="{{ page.author | escape }}" />
     {% endif %}
+    {%- if site.appearance.dark %}
+    <meta name="color-scheme" content="light dark" />
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var query = window.matchMedia("(prefers-color-scheme: dark)");
+            function apply() {
+                var saved = null;
+                try {
+                    saved = localStorage.getItem("ev-theme");
+                } catch (error) {}
+                var choice = saved === "light" || saved === "dark" ? saved : "system";
+                root.dataset.themeChoice = choice;
+                root.dataset.theme = choice === "system" ? (query.matches ? "dark" : "light") : choice;
+            }
+            apply();
+            query.addEventListener("change", apply);
+            window.evTheme = { apply: apply };
+        })();
+    </script>
+    {%- endif %}
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/main.css" />
+    {%- unless site.environment.name contains 'docs' %}
     <link rel="stylesheet" href="/assets/css/datatables.min.css" />
+    {%- endunless %}
     <!--<link rel="stylesheet" href="/assets/css/fontawesome.min.css" />
     <link rel="stylesheet" href="/assets/css/v5-font-face.min.css" />--->
+    {%- unless site.icons == "svg" %}
     <link rel="stylesheet" href="/assets/css/all.min.css" />
-    <link rel="stylesheet" href="/assets/css/v4-shims.min.css" />
+    {%- endunless %}
     <link rel="stylesheet" href="/assets/css/rouge-github.css" />
-    <link rel="stylesheet" href="/assets/css/bootstrap-select.min.css" />
     <link rel="stylesheet" href="/assets/css/font-evosome.css" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="stylesheet" href="/assets/css/ui.css" />
     <link
-        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-        rel="stylesheet"
+        rel="preload"
+        href="/assets/fonts/roboto-regular.woff2"
+        as="font"
+        type="font/woff2"
+        crossorigin
     />
     <link
-        href="https://fonts.googleapis.com/css?family=Roboto+Mono|Roboto+Slab:300|Roboto:400"
-        rel="stylesheet"
+        rel="preload"
+        href="/assets/fonts/roboto-bold.woff2"
+        as="font"
+        type="font/woff2"
+        crossorigin
     />
     <link
         rel="apple-touch-icon"

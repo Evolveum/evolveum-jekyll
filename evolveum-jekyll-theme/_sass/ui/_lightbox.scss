@@ -1,0 +1,201 @@
+#main-content .imageblock:not(.left, .right, .text-left, .text-right) {
+  margin-inline: auto;
+  text-align: center;
+}
+
+#main-content .imageblock > .title {
+  font-style: normal;
+}
+
+.image-in-content {
+  max-height: 32rem;
+  max-width: 100%;
+  padding: var(--ev-image-pad);
+  background-color: var(--ev-color-image-bg);
+  object-fit: contain;
+  cursor: pointer;
+}
+
+td .image-in-content {
+  max-width: 100%;
+
+  @media (min-width: 3000px) {
+    max-width: 30vw;
+  }
+
+  @media (min-width: 2000px) {
+    max-width: 20vw;
+  }
+}
+
+button.image-in-content-link {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: none;
+}
+
+.ev-lightbox {
+  --ev-lightbox-padding: clamp(1rem, calc(0rem + 2.667vw), 2rem);
+
+  position: fixed;
+  inset: 0;
+  inline-size: fit-content;
+  block-size: fit-content;
+  max-inline-size: 95vw;
+  max-block-size: 95dvh;
+  margin: auto;
+  padding: var(--ev-lightbox-padding);
+  border: 0;
+  border-radius: 1rem;
+  color: var(--ev-color-text);
+  background-color: var(--ev-color-bg);
+  overflow: hidden;
+  overscroll-behavior: contain;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &::backdrop {
+    background-color: var(--ev-color-backdrop);
+    opacity: var(--ev-backdrop-opacity);
+  }
+}
+
+html:has(#image-lightbox[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.ev-lightbox__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.ev-lightbox__button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--ev-button-secondary-border);
+  border-radius: var(--ev-button-radius);
+  color: var(--ev-button-secondary-text);
+  background-color: var(--ev-button-secondary-bg);
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background-color 222ms, color 222ms, border-color 222ms;
+
+  &:is(:hover, :focus-visible) {
+    border-color: var(--ev-button-hover-bg);
+    color: var(--ev-button-hover-text);
+    background-color: var(--ev-button-hover-bg);
+  }
+}
+
+.ev-lightbox__hint {
+  flex: 1 1 auto;
+  margin-inline: 0.5rem;
+  color: var(--ev-color-text-muted);
+  font-size: var(--ev-font-size-sm);
+}
+
+.ev-lightbox__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  margin: -0.5rem -0.75rem -0.5rem auto;
+  padding: 0;
+  border: 0;
+  color: var(--ev-color-text);
+  background: none;
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 222ms;
+
+  &:hover {
+    color: var(--ev-color-link);
+  }
+}
+
+.ev-lightbox__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.ev-lightbox.is-zoomed .ev-lightbox__stage {
+  touch-action: none;
+}
+
+.ev-lightbox__image {
+  display: block;
+  max-inline-size: calc(95vw - 2 * var(--ev-lightbox-padding));
+  max-block-size: min(75dvh, calc(95dvh - 2 * var(--ev-lightbox-padding) - 3.5rem - var(--ev-lightbox-label, 0px)));
+  background-color: var(--ev-color-image-surface);
+  transform-origin: center;
+  transition: transform 200ms ease-out;
+}
+
+.ev-lightbox__image--vector {
+  inline-size: calc(95vw - 2 * var(--ev-lightbox-padding));
+  object-fit: contain;
+}
+
+.ev-lightbox.is-zoomed .ev-lightbox__image {
+  cursor: grab;
+}
+
+.ev-lightbox.is-panning .ev-lightbox__image {
+  cursor: grabbing;
+  transition: none;
+}
+
+.ev-lightbox .image-in-content-label {
+  max-block-size: 20dvh;
+  margin: 0;
+  overflow-y: auto;
+  color: var(--ev-color-text-strong);
+  text-align: left;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 575px), (hover: none) {
+  .ev-lightbox__hint {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-lightbox__button,
+  .ev-lightbox__close,
+  .ev-lightbox__image {
+    transition: none;
+  }
+}

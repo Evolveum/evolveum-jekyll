@@ -1,0 +1,89 @@
+.fa.fa-square-o,
+.fa.fa-check-square-o {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 400;
+}
+
+.fa-square-o {
+  --fa: "\f0c8";
+}
+
+.fa-check-square-o {
+  --fa: "\f14a";
+}
+
+.ev-icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.125em;
+}
+
+.ev-fa {
+  width: auto;
+  fill: currentColor;
+  stroke: none;
+}
+
+.ev-icon--filled {
+  fill: currentColor;
+}
+
+.ev-icon--fw {
+  width: 1.25em;
+}
+
+.ev-icon--xs {
+  font-size: 0.75em;
+}
+
+.ev-icon--sm {
+  font-size: 0.875em;
+}
+
+.ev-icon--lg {
+  font-size: 1.333em;
+  vertical-align: -0.25em;
+}
+
+.ev-icon--2x {
+  font-size: 2em;
+}
+
+.ev-icon--3x {
+  font-size: 3em;
+}
+
+.ev-search-filter[aria-pressed="false"] :is(i, .ev-icon) {
+  display: none;
+}
+
+ul.checklist li > p:first-child > .ev-icon:first-child {
+  width: 1.25em;
+  font-size: 0.8em;
+  position: relative;
+  bottom: 0.125em;
+}
+
+#search-modal .vote .ev-icon {
+  stroke: var(--ev-color-accent);
+}
+
+#search-modal .vote.on .ev-icon {
+  fill: var(--ev-color-accent);
+}
+
+#main-content .ev-fa {
+  height: 0.875em;
+}
+
+#main-content span[class="icon"] > .ev-fa {
+  color: var(--ev-color-icon);
+}

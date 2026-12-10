@@ -1,0 +1,334 @@
+:root {
+  --ev-color-alpha-01: hsl(230, 65%, 23%);
+  --ev-color-alpha-02: hsl(214, 73%, 20%);
+  --ev-color-alpha-05: hsl(207, 34%, 45%);
+  --ev-color-alpha-06: hsl(197, 45%, 75%);
+  --ev-color-alpha-07: hsl(197, 45%, 90%);
+  --ev-color-omega-02: hsl(0, 0%, 97%);
+  --ev-color-omega-03: hsl(0, 0%, 94%);
+
+  --ev-color-text: var(--ev-color-alpha-02);
+  --ev-color-text-brand: var(--ev-color-alpha-01);
+  --ev-color-text-strong: #000;
+  --ev-color-text-body: rgba(0, 0, 0, 0.8);
+  --ev-color-text-panel: rgba(0, 0, 0, 0.75);
+  --ev-color-text-soft: rgba(0, 0, 0, 0.6);
+  --ev-color-text-muted: #595959;
+  --ev-color-text-secondary: #6c757d;
+  --ev-color-text-light: #828282;
+  --ev-color-text-light-soft: rgba(130, 130, 130, 0.7);
+  --ev-color-text-faint: #888;
+  --ev-color-text-keyseq: rgba(51, 51, 51, 0.8);
+  --ev-color-text-inverse: #fff;
+  --ev-color-text-heading-alt: #7a2518;
+
+  --ev-color-link: var(--ev-color-alpha-05);
+  --ev-color-link-hover: var(--ev-color-alpha-06);
+  --ev-color-link-on-subtle: hsl(207, 34%, 43%);
+  --ev-color-link-legacy: #2f81d4;
+  --ev-color-link-legacy-hover: #1f5b97;
+  --ev-color-nav-text: rgba(0, 0, 0, 0.5);
+  --ev-color-nav-text-active: rgba(0, 0, 0, 0.9);
+
+  --ev-color-icon: var(--ev-color-link);
+  --ev-color-accent: #0096ff;
+  --ev-color-focus: #1f4288;
+
+  --ev-color-bg: #ffffff;
+  --ev-color-bg-subtle: #f8f8f8;
+  --ev-color-bg-muted: #e9ecef;
+  --ev-color-bg-inverse: #000;
+  --ev-color-bg-mark: #fcf8e3;
+  --ev-color-backdrop: var(--ev-color-alpha-01);
+  --ev-backdrop-opacity: 0.95;
+  --ev-color-overlay: rgba(0, 0, 0, 0.5);
+  --ev-color-overlay-light: rgba(0, 0, 0, 0.2667);
+  --ev-color-overlay-strong: rgba(0, 0, 0, 0.8);
+  --ev-color-shadow: rgba(14, 46, 88, 0.35);
+  --ev-color-shadow-soft: rgba(14, 46, 88, 0.25);
+  --ev-color-scroll-shadow: hsl(210, 45%, 31%);
+  --ev-color-scrollbar: #c1c1c1;
+  --ev-color-image-bg: transparent;
+  --ev-color-image-surface: var(--ev-color-bg);
+  --ev-image-pad: 0;
+
+  --ev-color-separator: rgba(130, 130, 130, 0.1);
+  --ev-color-guide: rgba(130, 130, 130, 0.25);
+  --ev-color-tree-line: rgba(130, 130, 130, 0.15);
+  --ev-color-tree-line-hover: rgba(130, 130, 130, 0.55);
+  --ev-color-border: #dee2e6;
+  --ev-color-border-strong: #000;
+  --ev-color-rule: #ddd;
+  --ev-color-rule-soft: rgba(0, 0, 0, 0.1);
+  --ev-color-divider: var(--ev-color-alpha-06);
+  --ev-color-rule-strong: rgba(0, 0, 0, 0.6);
+
+  --ev-button-primary-bg: var(--ev-color-alpha-01);
+  --ev-button-primary-text: #ffffff;
+  --ev-button-secondary-bg: #ffffff;
+  --ev-button-secondary-text: var(--ev-color-alpha-02);
+  --ev-button-secondary-border: var(--ev-color-alpha-02);
+  --ev-button-hover-bg: var(--ev-color-alpha-06);
+  --ev-button-hover-text: var(--ev-color-alpha-02);
+
+  --ev-field-border: var(--ev-color-alpha-02);
+  --ev-field-text: var(--ev-color-alpha-01);
+  --ev-field-bg1: var(--ev-color-omega-02);
+  --ev-field-bg2: var(--ev-color-omega-03);
+
+  --ev-table-border: var(--ev-color-omega-03);
+  --ev-table-head-bg: var(--ev-color-alpha-07);
+  --ev-table-stripe-bg: var(--ev-color-omega-02);
+  --ev-table-head-solid: var(--ev-color-alpha-07);
+  --ev-table-border-legacy: #dedede;
+  --ev-table-hover-bg: #f8f8f7;
+  --ev-table-row-head-bg: whitesmoke;
+
+  --ev-code-bg: var(--ev-color-omega-02);
+  --ev-code-text: rgba(0, 0, 0, 0.9);
+  --ev-code-inline: #e83e8c;
+  --ev-code-pre-text: #212529;
+  --ev-code-comment: #717165;
+  --ev-code-whitespace: #707070;
+  --ev-code-number: #007d7d;
+  --ev-code-variable: #007373;
+  --ev-code-builtin: #0079a2;
+  --ev-code-regex: #008220;
+  --ev-syntax-comment: #999988;
+  --ev-syntax-preproc: #999999;
+  --ev-syntax-error: #a61717;
+  --ev-syntax-error-bg: #e3d2d2;
+  --ev-syntax-keyword: #000000;
+  --ev-syntax-deleted-bg: #ffdddd;
+  --ev-syntax-traceback: #aa0000;
+  --ev-syntax-inserted-bg: #ddffdd;
+  --ev-syntax-output: #888888;
+  --ev-syntax-prompt: #555555;
+  --ev-syntax-subheading: #aaaaaa;
+  --ev-syntax-type: #445588;
+  --ev-syntax-number: #009999;
+  --ev-syntax-string: #d14;
+  --ev-syntax-regex: #009926;
+  --ev-syntax-symbol: #990073;
+  --ev-syntax-variable: #008080;
+  --ev-syntax-builtin: #0086b3;
+  --ev-syntax-decorator: #3c5d5d;
+  --ev-syntax-entity: #800080;
+  --ev-syntax-function: #990000;
+  --ev-syntax-tag: #000080;
+  --ev-syntax-whitespace: #bbbbbb;
+  --ev-syntax-bg: #f8f8f8;
+  --ev-kbd-bg: #212529;
+  --ev-kbd-text: #fff;
+  --ev-kbd-legacy-bg: #f7f7f7;
+  --ev-kbd-legacy-border: #ccc;
+
+  --ev-panel-bg: #f3f3f2;
+  --ev-panel-border: #f4f4f3;
+  --ev-toc-bg: #f8f8f8;
+  --ev-toc-border: #e0e0e0;
+  --ev-callout-text: #fff;
+
+  --ev-search-accent: #087e8b;
+  --ev-search-guide: #c2410c;
+  --ev-search-book: #6f42c1;
+  --ev-search-reference: #1f6a9e;
+  --ev-search-developer: #1e7a4d;
+  --ev-search-other: #a3305c;
+  --ev-search-pill-text: #fff;
+  --ev-search-guide-text: var(--ev-search-guide);
+  --ev-search-book-text: var(--ev-search-book);
+  --ev-search-reference-text: var(--ev-search-reference);
+  --ev-search-developer-text: var(--ev-search-developer);
+  --ev-search-other-text: var(--ev-search-other);
+  --ev-search-accent-text: var(--ev-search-accent);
+  --ev-search-legacy-guide: #daa06d;
+  --ev-search-legacy-book: #fddd5c;
+  --ev-search-legacy-reference: #87cefa;
+  --ev-search-legacy-developer: #9fe2bf;
+  --ev-search-legacy-other: #ffc0cb;
+  --ev-search-vote: #eaeff1;
+  --ev-search-star: #ffd700;
+
+  --ev-upkeep-orange: orange;
+  --ev-upkeep-red: red;
+  --ev-upkeep-green: green;
+  --ev-upkeep-yellow: yellow;
+
+  --ev-role-black: #000000;
+  --ev-role-silver: #c0c0c0;
+  --ev-role-gray: #808080;
+  --ev-role-white: #ffffff;
+  --ev-role-maroon: #800000;
+  --ev-role-red: #ff0000;
+  --ev-role-purple: #800080;
+  --ev-role-fuchsia: #ff00ff;
+  --ev-role-green: #008000;
+  --ev-role-lime: #00ff00;
+  --ev-role-olive: #808000;
+  --ev-role-yellow: #ffff00;
+  --ev-role-navy: #000080;
+  --ev-role-blue: #0000ff;
+  --ev-role-teal: #008080;
+  --ev-role-aqua: #00ffff;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --ev-table-head-bg: color-mix(in srgb, var(--ev-color-alpha-06) 25%, transparent);
+    --ev-table-stripe-bg: color-mix(in srgb, hsl(0, 0%, 20%) 5%, transparent);
+    --ev-table-head-solid: color-mix(in srgb, var(--ev-color-alpha-06) 25%, var(--ev-color-bg));
+  }
+}
+
+:root[data-ev-dark] {
+  color-scheme: light;
+}
+
+:root[data-ev-dark][data-theme="dark"] {
+  color-scheme: dark;
+
+  --ev-color-text: hsl(210, 40%, 90%);
+  --ev-color-text-brand: hsl(210, 50%, 94%);
+  --ev-color-text-strong: #fff;
+  --ev-color-text-body: rgba(255, 255, 255, 0.85);
+  --ev-color-text-panel: rgba(255, 255, 255, 0.82);
+  --ev-color-text-soft: rgba(255, 255, 255, 0.7);
+  --ev-color-text-muted: hsl(215, 15%, 72%);
+  --ev-color-text-secondary: hsl(210, 12%, 70%);
+  --ev-color-text-light: hsl(0, 0%, 68%);
+  --ev-color-text-light-soft: rgba(190, 190, 190, 0.85);
+  --ev-color-text-faint: hsl(0, 0%, 64%);
+  --ev-color-text-keyseq: rgba(235, 235, 235, 0.85);
+  --ev-color-text-inverse: hsl(218, 45%, 10%);
+  --ev-color-text-heading-alt: #f2a38f;
+
+  --ev-color-link: hsl(197, 60%, 72%);
+  --ev-color-link-hover: hsl(197, 70%, 84%);
+  --ev-color-link-on-subtle: var(--ev-color-link);
+  --ev-color-link-legacy: #7cb8f2;
+  --ev-color-link-legacy-hover: #a9d0f7;
+  --ev-color-nav-text: rgba(255, 255, 255, 0.68);
+  --ev-color-nav-text-active: rgba(255, 255, 255, 0.95);
+
+  --ev-color-accent: #5cbcff;
+  --ev-color-focus: hsl(197, 80%, 70%);
+
+  --ev-color-bg: hsl(218, 45%, 10%);
+  --ev-color-bg-subtle: hsl(218, 38%, 13%);
+  --ev-color-bg-muted: hsl(218, 30%, 20%);
+  --ev-color-bg-inverse: hsl(210, 40%, 92%);
+  --ev-color-bg-mark: hsl(45, 55%, 24%);
+  --ev-color-backdrop: hsl(214, 35%, 24%);
+  --ev-backdrop-opacity: 0.8;
+  --ev-color-overlay: rgba(0, 0, 0, 0.6);
+  --ev-color-overlay-light: rgba(0, 0, 0, 0.4);
+  --ev-color-overlay-strong: rgba(0, 0, 0, 0.85);
+  --ev-color-shadow: rgba(0, 0, 0, 0.55);
+  --ev-color-shadow-soft: rgba(0, 0, 0, 0.4);
+  --ev-color-scroll-shadow: hsl(210, 40%, 60%);
+  --ev-color-scrollbar: hsl(218, 15%, 40%);
+  --ev-color-image-bg: hsl(210, 20%, 94%);
+  --ev-color-image-surface: hsl(210, 20%, 94%);
+  --ev-image-pad: 0.5rem;
+
+  --ev-color-separator: rgba(255, 255, 255, 0.12);
+  --ev-color-guide: rgba(255, 255, 255, 0.25);
+  --ev-color-tree-line: rgba(255, 255, 255, 0.15);
+  --ev-color-tree-line-hover: rgba(255, 255, 255, 0.5);
+  --ev-color-border: hsl(218, 25%, 28%);
+  --ev-color-border-strong: #fff;
+  --ev-color-rule: hsl(218, 20%, 30%);
+  --ev-color-rule-soft: rgba(255, 255, 255, 0.12);
+  --ev-color-rule-strong: rgba(255, 255, 255, 0.6);
+
+  --ev-button-primary-bg: hsl(197, 45%, 75%);
+  --ev-button-primary-text: hsl(214, 73%, 12%);
+  --ev-button-secondary-bg: transparent;
+  --ev-button-secondary-text: hsl(210, 40%, 90%);
+  --ev-button-secondary-border: hsl(210, 40%, 90%);
+  --ev-button-hover-bg: hsl(197, 45%, 85%);
+  --ev-button-hover-text: hsl(214, 73%, 12%);
+
+  --ev-field-border: hsl(210, 30%, 70%);
+  --ev-field-text: hsl(210, 40%, 92%);
+  --ev-field-bg1: hsl(218, 35%, 15%);
+  --ev-field-bg2: hsl(218, 35%, 18%);
+
+  --ev-table-border: hsl(218, 25%, 25%);
+  --ev-table-head-bg: hsl(214, 40%, 22%);
+  --ev-table-stripe-bg: rgba(255, 255, 255, 0.04);
+  --ev-table-head-solid: hsl(214, 40%, 22%);
+  --ev-table-border-legacy: hsl(218, 20%, 30%);
+  --ev-table-hover-bg: hsl(218, 35%, 16%);
+  --ev-table-row-head-bg: hsl(218, 30%, 17%);
+
+  --ev-code-bg: hsl(218, 35%, 14%);
+  --ev-code-text: rgba(255, 255, 255, 0.9);
+  --ev-code-inline: #ff8cc0;
+  --ev-code-pre-text: #e6e6e6;
+  --ev-code-comment: #a3a394;
+  --ev-code-whitespace: #9a9a9a;
+  --ev-code-number: #5fd3d3;
+  --ev-code-variable: #55c8c8;
+  --ev-code-builtin: #66c9f2;
+  --ev-code-regex: #72d98c;
+  --ev-syntax-comment: #a3a394;
+  --ev-syntax-preproc: #a8a8a8;
+  --ev-syntax-error: #ff8080;
+  --ev-syntax-error-bg: #4a1f1f;
+  --ev-syntax-keyword: #e6e6e6;
+  --ev-syntax-deleted-bg: #4a1f24;
+  --ev-syntax-traceback: #ff8080;
+  --ev-syntax-inserted-bg: #1f4a2a;
+  --ev-syntax-output: #a8a8a8;
+  --ev-syntax-prompt: #b5b5b5;
+  --ev-syntax-subheading: #a0a0a0;
+  --ev-syntax-type: #8fb4ff;
+  --ev-syntax-number: #5fd3d3;
+  --ev-syntax-string: #ff8c9e;
+  --ev-syntax-regex: #72d98c;
+  --ev-syntax-symbol: #ff8ccf;
+  --ev-syntax-variable: #55c8c8;
+  --ev-syntax-builtin: #66c9f2;
+  --ev-syntax-decorator: #9fc7c7;
+  --ev-syntax-entity: #d68fd6;
+  --ev-syntax-function: #ff8f80;
+  --ev-syntax-tag: #8c9cff;
+  --ev-syntax-whitespace: #9a9a9a;
+  --ev-syntax-bg: var(--ev-code-bg);
+  --ev-kbd-bg: #e6e6e6;
+  --ev-kbd-text: #111;
+  --ev-kbd-legacy-bg: hsl(218, 30%, 18%);
+  --ev-kbd-legacy-border: hsl(0, 0%, 40%);
+
+  --ev-panel-bg: hsl(218, 30%, 15%);
+  --ev-panel-border: hsl(218, 30%, 19%);
+  --ev-toc-bg: hsl(218, 38%, 13%);
+  --ev-toc-border: hsl(218, 25%, 25%);
+  --ev-callout-text: hsl(218, 45%, 10%);
+
+  --ev-search-guide-text: #ff9466;
+  --ev-search-book-text: #b79cf0;
+  --ev-search-reference-text: #6fb3e6;
+  --ev-search-developer-text: #5cc78f;
+  --ev-search-other-text: #ef7fa8;
+  --ev-search-accent-text: #4fd0dc;
+  --ev-search-vote: hsl(218, 25%, 22%);
+
+  --ev-upkeep-orange: #ffb347;
+  --ev-upkeep-red: #ff6b6b;
+  --ev-upkeep-green: #5cc75c;
+  --ev-upkeep-yellow: #e8d44d;
+
+  --ev-role-black: hsl(0, 0%, 92%);
+  --ev-role-gray: hsl(0, 0%, 66%);
+  --ev-role-maroon: #ff8a80;
+  --ev-role-red: #ff6b6b;
+  --ev-role-purple: #d68fd6;
+  --ev-role-green: #5cc75c;
+  --ev-role-olive: #c9c966;
+  --ev-role-navy: #8c8cff;
+  --ev-role-blue: #7d9bff;
+  --ev-role-teal: #4fc4c4;
+}

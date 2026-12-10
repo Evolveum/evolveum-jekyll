@@ -1,0 +1,9 @@
+<aside class="ev-aside" aria-label="Page">
+  {{ page_toc }}
+  {% include page-actions.html %}
+  {% include page-eval.html %}
+  {%- if page.lastModificationDate %}
+  <p class="ev-aside__meta">Last modified {{ page.lastModificationDate | date: "%d %b %Y" }}</p>
+  {%- endif %}
+  {% include version-select.html %}
+</aside>
