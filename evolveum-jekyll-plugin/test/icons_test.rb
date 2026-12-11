@@ -119,7 +119,7 @@ class IconsTest < Minitest::Test
     assert_includes sprite, '<symbol id="fa-solid-gear" viewBox="0 0 512 512"><path d="'
     assert_includes sprite, 'id="ev-icon-info-circle"'
     assert_includes sprite, 'id="ev-icon-alert-triangle"'
-    %w[x zoom-in zoom-out zoom-reset].each { |name| assert_includes sprite, %(id="ev-icon-#{name}") }
+    %w[x zoom-in zoom-out zoom-reset chevron-left chevron-right].each { |name| assert_includes sprite, %(id="ev-icon-#{name}") }
   end
 
   def test_star_half_tabler_still_composite

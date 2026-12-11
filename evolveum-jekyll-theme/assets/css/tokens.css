@@ -1,10 +1,13 @@
 :root {
-  --ev-color-alpha-01: hsl(230, 65%, 23%);
+  --ev-color-alpha-01: #0e2e58;
   --ev-color-alpha-02: hsl(214, 73%, 20%);
-  --ev-color-alpha-05: hsl(207, 34%, 45%);
+  --ev-color-alpha-03: #092345;
+  --ev-color-alpha-04: hsl(210, 45%, 31%);
+  --ev-color-alpha-05: #3a6285;
   --ev-color-alpha-06: hsl(197, 45%, 75%);
-  --ev-color-alpha-07: hsl(197, 45%, 90%);
-  --ev-color-omega-02: hsl(0, 0%, 97%);
+  --ev-color-alpha-07: #d6e3f0;
+  --ev-color-omega-01: hsl(0, 0%, 100%);
+  --ev-color-omega-02: #eef3f8;
   --ev-color-omega-03: hsl(0, 0%, 94%);
 
   --ev-color-text: var(--ev-color-alpha-02);
@@ -23,8 +26,8 @@
   --ev-color-text-heading-alt: #7a2518;
 
   --ev-color-link: var(--ev-color-alpha-05);
-  --ev-color-link-hover: var(--ev-color-alpha-06);
-  --ev-color-link-on-subtle: hsl(207, 34%, 43%);
+  --ev-color-link-hover: var(--ev-color-alpha-02);
+  --ev-color-link-on-subtle: var(--ev-color-alpha-05);
   --ev-color-link-legacy: #2f81d4;
   --ev-color-link-legacy-hover: #1f5b97;
   --ev-color-nav-text: rgba(0, 0, 0, 0.5);
@@ -46,7 +49,7 @@
   --ev-color-overlay-strong: rgba(0, 0, 0, 0.8);
   --ev-color-shadow: rgba(14, 46, 88, 0.35);
   --ev-color-shadow-soft: rgba(14, 46, 88, 0.25);
-  --ev-color-scroll-shadow: hsl(210, 45%, 31%);
+  --ev-color-scroll-shadow: var(--ev-color-alpha-04);
   --ev-color-scrollbar: #c1c1c1;
   --ev-color-image-bg: transparent;
   --ev-color-image-surface: var(--ev-color-bg);
@@ -117,7 +120,7 @@
   --ev-syntax-function: #990000;
   --ev-syntax-tag: #000080;
   --ev-syntax-whitespace: #bbbbbb;
-  --ev-syntax-bg: #f8f8f8;
+  --ev-syntax-bg: var(--ev-code-bg);
   --ev-kbd-bg: #212529;
   --ev-kbd-text: #fff;
   --ev-kbd-legacy-bg: #f7f7f7;

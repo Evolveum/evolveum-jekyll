@@ -57,6 +57,11 @@ document.addEventListener('DOMContentLoaded', async function() {
             <button type="button" id="zoom-in-btn" class="ev-lightbox__button" title="Zoom in" aria-label="Zoom in">${icon('zoom-in', '+')}</button>
             <button type="button" id="zoom-out-btn" class="ev-lightbox__button" title="Zoom out" aria-label="Zoom out">${icon('zoom-out', '−')}</button>
             <button type="button" id="zoom-reset-btn" class="ev-lightbox__button" title="Reset zoom" aria-label="Reset zoom">${icon('zoom-reset', '•')}</button>
+            <span class="ev-lightbox__nav" hidden>
+                <button type="button" id="image-prev-btn" class="ev-lightbox__button" title="Previous image" aria-label="Previous image">${icon('chevron-left', '‹')}</button>
+                <span class="ev-lightbox__count" id="image-lightbox-count" aria-live="polite"></span>
+                <button type="button" id="image-next-btn" class="ev-lightbox__button" title="Next image" aria-label="Next image">${icon('chevron-right', '›')}</button>
+            </span>
             <span class="ev-lightbox__hint" aria-hidden="true">Scroll or press + and − to zoom</span>
             <button type="button" id="image-lightbox-close-btn" class="ev-lightbox__close" title="Close the image lightbox" aria-label="Close the image lightbox">${icon('x', '×')}</button>
         </div>
@@ -67,6 +72,8 @@ document.addEventListener('DOMContentLoaded', async function() {
     const stage = dialog.querySelector('.ev-lightbox__stage');
     const label = dialog.querySelector('.image-in-content-label');
     const closeButton = document.getElementById('image-lightbox-close-btn');
+    const nav = dialog.querySelector('.ev-lightbox__nav');
+    const count = document.getElementById('image-lightbox-count');
 
     let image = null;
     let opener = null;
@@ -74,6 +81,8 @@ document.addEventListener('DOMContentLoaded', async function() {
     let offsetX = 0;
     let offsetY = 0;
     let drag = null;
+    let group = [];
+    let current = 0;
 
     function clamp(value, min, max) {
         return Math.min(Math.max(value, min), max);
@@ -98,8 +107,10 @@ document.addEventListener('DOMContentLoaded', async function() {
         render();
     }
 
-    function open(source, text, button) {
-        opener = button;
+    function show(item) {
+        const source = item.img;
+        const text = item.text;
+        opener = item.button;
         image = source.cloneNode();
         ['id', 'class', 'width', 'height', 'style', 'title'].forEach((name) => image.removeAttribute(name));
         image.className = 'ev-lightbox__image';
@@ -114,15 +125,36 @@ document.addEventListener('DOMContentLoaded', async function() {
         offsetX = 0;
         offsetY = 0;
         render();
-        dialog.showModal();
+        nav.hidden = group.length < 2;
+        count.textContent = group.length < 2 ? '' : `${current + 1} of ${group.length}`;
+        if (dialog.open) updateLabelSpace();
+    }
+
+    function updateLabelSpace() {
         dialog.style.setProperty('--ev-lightbox-label', label.hidden ? '0px' : `calc(${label.offsetHeight}px + 0.75rem)`);
+    }
+
+    function open(item, items) {
+        group = items;
+        current = items.indexOf(item);
+        show(item);
+        dialog.showModal();
+        updateLabelSpace();
         closeButton.focus();
+    }
+
+    function step(delta) {
+        if (group.length < 2) return;
+        current = (current + delta + group.length) % group.length;
+        show(group[current]);
     }
 
     document.getElementById('zoom-in-btn').addEventListener('click', () => zoomTo(scale + ZOOM_STEP));
     document.getElementById('zoom-out-btn').addEventListener('click', () => zoomTo(scale - ZOOM_STEP));
     document.getElementById('zoom-reset-btn').addEventListener('click', () => zoomTo(MIN_ZOOM));
     closeButton.addEventListener('click', () => dialog.close());
+    document.getElementById('image-prev-btn').addEventListener('click', () => step(-1));
+    document.getElementById('image-next-btn').addEventListener('click', () => step(1));
 
     dialog.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
@@ -135,6 +167,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         dialog.classList.remove('is-zoomed', 'is-panning');
         if (opener && document.body.contains(opener)) opener.focus();
         opener = null;
+        group = [];
     });
 
     dialog.addEventListener('keydown', (event) => {
@@ -145,6 +178,8 @@ document.addEventListener('DOMContentLoaded', async function() {
             zoomTo(scale - ZOOM_STEP);
         } else if (event.key === '0') {
             zoomTo(MIN_ZOOM);
+        } else if (scale === MIN_ZOOM && group.length > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+            step(event.key === 'ArrowLeft' ? -1 : 1);
         } else if (scale > MIN_ZOOM && event.key.startsWith('Arrow')) {
             offsetX += event.key === 'ArrowLeft' ? KEY_PAN : event.key === 'ArrowRight' ? -KEY_PAN : 0;
             offsetY += event.key === 'ArrowUp' ? KEY_PAN : event.key === 'ArrowDown' ? -KEY_PAN : 0;
@@ -187,6 +222,8 @@ document.addEventListener('DOMContentLoaded', async function() {
     stage.addEventListener('pointerup', stopDrag);
     stage.addEventListener('pointercancel', stopDrag);
 
+    const items = [];
+
     document.querySelectorAll('main img').forEach((img) => {
         if (img.closest('a[href], button') || img.classList.contains('personal-photo') || img.getAttribute('alt') === '' || img.closest('.logo-title') || img.classList.contains('ev-funding-logo')) {
             return;
@@ -207,7 +244,12 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
 
         img.setAttribute('class', 'image-in-content');
-        button.addEventListener('click', () => open(img, text, button));
+        const item = { img, text, button };
+        items.push(item);
+        button.addEventListener('click', () => {
+            const gallery = img.closest('.ev-gallery');
+            open(item, gallery ? items.filter((other) => gallery.contains(other.img)) : [item]);
+        });
 
         img.parentNode.replaceChild(button, img);
         button.appendChild(img);

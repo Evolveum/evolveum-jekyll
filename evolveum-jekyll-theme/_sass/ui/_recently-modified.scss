@@ -20,7 +20,8 @@
 }
 
 .ev-changes__search > .ev-input {
-  inline-size: 10rem;
+  inline-size: 13rem;
+  max-inline-size: 100%;
 }
 
 .ev-changes__bar :is(.ev-input, .ev-select, .ev-button) {
@@ -29,14 +30,22 @@
 }
 
 .ev-changes__bar .ev-select {
-  inline-size: auto;
-  max-inline-size: 14rem;
+  inline-size: 13rem;
+  max-inline-size: 100%;
   padding-inline-end: 1.75rem;
   background-position: right var(--ev-space-2) center, 0 0;
   overflow: hidden;
   color: var(--ev-color-text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.ev-changes__picker--date > .ev-button {
+  justify-content: flex-start;
+  inline-size: 13rem;
+  max-inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .ev-changes__bar .ev-button .ev-icon {
@@ -91,10 +100,6 @@
   align-items: center;
   min-block-size: 2rem;
   cursor: pointer;
-}
-
-.ev-changes__search-in .ev-changes__panel {
-  inset-inline: auto 0;
 }
 
 .ev-changes__panel-filter {
