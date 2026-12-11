@@ -95,6 +95,7 @@ def installVersions(site)
 
   # Wipe the reference dir and recreate every symlink from scratch each build.
   # Only the git clones and the index.html are reused, so this stays fast while never leaving stale links behind.
+  FileUtils.mkdir_p(refDir)
   Dir.children(refDir).each do |entry|
     next if entry == 'index.html'
 
