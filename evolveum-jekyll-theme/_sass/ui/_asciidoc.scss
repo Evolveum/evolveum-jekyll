@@ -297,8 +297,7 @@ table.frame-ends {
 
 table.stripes-all tr,
 table.stripes-odd tr:nth-of-type(odd),
-table.stripes-even tr:nth-of-type(even),
-table.stripes-hover tr:hover {
+table.stripes-even tr:nth-of-type(even) {
   background: var(--ev-table-hover-bg);
 }
 
@@ -608,7 +607,7 @@ code {
   word-wrap: break-word;
 }
 
-code:not(:is(h1, h2, h3, .sidebarblock > .content > .title, h4, h5, h6) code) {
+code:not(:is(h1, h2, h3, .sidebarblock > .content > .title, h4, h5, h6, pre) code) {
   background-color: var(--ev-code-bg);
 }
 

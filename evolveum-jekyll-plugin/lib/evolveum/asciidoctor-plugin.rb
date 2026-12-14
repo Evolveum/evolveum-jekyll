@@ -15,6 +15,8 @@ require 'cgi'
 require_relative 'jekyll-versioning-plugin.rb' # We need readVersions method for checking if xfer path includes exact midpoint version
 require_relative 'jekyll-redirect-plugin.rb'
 require_relative 'jekyll-page-cache.rb'
+require_relative 'image-gallery.rb'
+require_relative 'asciidoc-toc.rb'
 
 module Evolveum
 
@@ -1086,6 +1088,8 @@ if !Jekyll.sites[0].config['environment'].key?('skipXref') || !Jekyll.sites[0].c
     block_macro Evolveum::SamplesBlockMacro
     block_macro Evolveum::MidpointBlockMacro
     treeprocessor Evolveum::ImagePathTreeprocessor
+    treeprocessor Evolveum::ImageGalleryTreeprocessor
+    treeprocessor Evolveum::AsciidocTocTreeprocessor
     postprocessor Evolveum::TableWrapperPostprocessor
   end
 else
@@ -1097,6 +1101,8 @@ else
     block_macro Evolveum::SamplesBlockMacro
     block_macro Evolveum::MidpointBlockMacro
     treeprocessor Evolveum::ImagePathTreeprocessor
+    treeprocessor Evolveum::ImageGalleryTreeprocessor
+    treeprocessor Evolveum::AsciidocTocTreeprocessor
     postprocessor Evolveum::TableWrapperPostprocessor
   end
 end
