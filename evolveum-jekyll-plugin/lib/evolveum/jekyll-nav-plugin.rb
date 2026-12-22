@@ -43,6 +43,7 @@ module Evolveum
             stub.data["layout"] = "page"
             stub.data['title'] = nav.slug
             nav.page = stub
+            nav.stub = true
             stub
         end
     end
@@ -64,10 +65,19 @@ module Evolveum
             navtree = context['site']['data']['nav']
             s = StringIO.new
             s << '<ol class="breadcrumb">'
+            if Evolveum::Nav.section_mode?(context['site'])
+                s << '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+            end
             breadcrumbs = navtree.breadcrumbs(context['page']['url'])
-            breadcrumbs.each do |crumb|
+            breadcrumbs.each_with_index do |crumb, i|
                 s << '<li class="breadcrumb-item">'
-                crumb.append_label_link(s)
+                if i == breadcrumbs.length - 1 && crumb.active?(context['page']['url'])
+                    s << "<a href=\"#{crumb.url}\" aria-current=\"page\">"
+                    s << crumb.label
+                    s << "</a>"
+                else
+                    crumb.append_label_link(s)
+                end
                 s << '</li>'
             end
             s << '</ol>'
@@ -92,6 +102,50 @@ module Evolveum
         def render(context)
             navtree = context['site']['data']['nav']
             currentPageUrl = context['page']['url']
+            if Evolveum::Nav.section_mode?(context['site'])
+                render_section(navtree, currentPageUrl)
+            else
+                render_legacy(navtree, currentPageUrl)
+            end
+        end
+
+        def render_section(navtree, currentPageUrl)
+            root = navtree.find(currentPageUrl)&.sidebar_root
+            return render_top_level(navtree, currentPageUrl) if root == nil
+            s = StringIO.new
+            home_icon = defined?(Evolveum::SvgIcons) ? Evolveum::SvgIcons.svg('home') : '<i class="fa-solid fa-house" aria-hidden="true"></i>'
+            s << "<p class=\"ev-sidebar-home\"><a href=\"/\">#{home_icon}Documentation home</a></p>"
+            s << '<p class="ev-sidebar-title" id="navtree-title">'
+            if root.active?(currentPageUrl)
+                s << "<a href=\"#{root.url}\" aria-current=\"page\">#{root.label}</a>"
+            else
+                root.append_label_link(s)
+            end
+            s << "</p>\n"
+            branch = StringIO.new
+            unless root.active?(currentPageUrl)
+                dive(branch, root, root.depth, currentPageUrl, navtree.slugize(currentPageUrl))
+            end
+            if branch.string.empty?
+                append_subnodes(s, root, 0)
+            else
+                s << branch.string
+            end
+            s.string
+        end
+
+        def render_top_level(navtree, currentPageUrl)
+            s = StringIO.new
+            s << "<ul>\n"
+            navtree.presentableSubnodes.each do |node|
+                append_li_label_start(s, node, currentPageUrl, 1)
+                s << "</li>\n"
+            end
+            s << "</ul>\n"
+            s.string
+        end
+
+        def render_legacy(navtree, currentPageUrl)
             currentPageSlugs = navtree.slugize(currentPageUrl)
 
             s = StringIO.new
@@ -186,17 +240,117 @@ module Evolveum
 
         def append_li_label_start(s, node, currentPageUrl, indent)
             s << node.indent(indent)
-            s << "<!--"
-            s << node.display_order.to_s
-            s << "-->"
             if (node.active?(currentPageUrl))
                 s << '<li class="active">'
+                s << "<a href=\"#{node.url}\" aria-current=\"page\">"
+                s << node.label
+                s << "</a>"
             else
                 s << "<li>"
+                node.append_label_link(s)
             end
-            node.append_label_link(s)
         end
 
+    end
+
+    ##
+    # Full navigation tree, written as HTML fragments.
+    #
+    # Enabled by `navigation: { sidebar: full }`.
+    # The root fragment holds the whole tree, except subtrees of nodes whose parent
+    # is listed in `navigation.full-tree-split` (midPoint reference versions by default).
+    # Each of those subtrees goes to its own fragment, loaded on demand by navtree-expand.js.
+    class FullNavtree
+        DIR = 'navtree'
+        ROOT_URL = "/#{DIR}/root.html"
+        DEFAULT_SPLITS = ['/midpoint/reference/'].freeze
+
+        def self.enabled?(site)
+            navigation = site.is_a?(Jekyll::Site) ? site.config['navigation'] : site['navigation']
+            navigation.is_a?(Hash) && navigation['sidebar'] == 'full'
+        end
+
+        def self.split_urls(config)
+            navigation = config['navigation']
+            urls = navigation.is_a?(Hash) ? navigation['full-tree-split'] : nil
+            Array(urls || DEFAULT_SPLITS).map { |url| Nav.with_trailing_slash(url) }
+        end
+
+        def self.write(site)
+            return unless enabled?(site)
+            new(site.data['nav'], split_urls(site.config)).files.each do |url, html|
+                path = File.join(site.dest, url)
+                FileUtils.mkdir_p(File.dirname(path))
+                File.write(path, html)
+            end
+        end
+
+        def initialize(tree, split_urls)
+            @tree = tree
+            @split_urls = split_urls
+        end
+
+        def files
+            @files = {}
+            @files[ROOT_URL] = render_list(@tree, [])
+            @files
+        end
+
+        private
+
+        def render_list(node, path)
+            s = StringIO.new
+            s << "<ul>\n"
+            node.presentableSubnodes.each { |subnode| render_item(s, subnode, path) }
+            s << "</ul>\n"
+            s.string
+        end
+
+        def render_children(node, path)
+            s = StringIO.new
+            node.presentableSubnodes.each { |subnode| render_item(s, subnode, path) }
+            s.string
+        end
+
+        def render_item(s, node, path)
+            key = (path + [node.slug]).join('/')
+            s << "<li data-nav-key=\"#{key}\""
+            s << ' data-nav-alias' if node.alias
+            s << '>'
+            if node.presentableSubnodes.empty?
+                node.append_label_link(s)
+                s << "</li>\n"
+                return
+            end
+            id = 'nt-' + key.gsub(/[^A-Za-z0-9_-]+/, '-')
+            s << '<div class="ev-navtree__row">'
+            node.append_label_link(s)
+            s << "<button type=\"button\" class=\"ev-navtree__toggle\" data-nav-toggle aria-expanded=\"false\" aria-controls=\"#{id}\">"
+            s << toggle_icon
+            s << "<span class=\"ev-visually-hidden\">#{node.label}</span></button></div>"
+            if split?(node)
+                src = "/#{DIR}#{node.url.chomp('/')}.html"
+                @files[src] = render_children(node, path + [node.slug])
+                s << "<ul id=\"#{id}\" hidden data-nav-src=\"#{src}\"></ul>"
+            else
+                s << "<ul id=\"#{id}\" hidden=\"until-found\">\n"
+                s << render_children(node, path + [node.slug])
+                s << '</ul>'
+            end
+            s << "</li>\n"
+        end
+
+        def split?(node)
+            node.url != nil && node.parent&.url != nil && @split_urls.include?(Nav.with_trailing_slash(node.parent.url))
+        end
+
+        def toggle_icon
+            if defined?(Evolveum::SvgIcons)
+                Evolveum::SvgIcons.svg('chevron-down', classes: ['ev-navtree__icon'])
+            else
+                '<i class="fa-solid fa-chevron-down ev-navtree__icon" aria-hidden="true"></i>'
+            end
+        end
     end
 
     ##
@@ -293,8 +447,8 @@ module Evolveum
     # Subnodes of each node are stored in subnodes field.
     # Each node is identified by "slug", which is one part of the URL hierarchy.
     class Nav
-        attr_reader :subnodes, :slug
-        attr_accessor :url, :title, :visibility, :display_order, :page, :alias
+        attr_reader :subnodes, :slug, :parent
+        attr_accessor :url, :title, :visibility, :display_order, :page, :alias, :stub
 
         def initialize(slug)
             @subnodes = []
@@ -306,15 +460,105 @@ module Evolveum
         def self.construct(site)
             navtree = Evolveum::Nav.new(nil)
             site.pages.each do |page|
+                next unless html_page?(page)
                 nav = navtree.index_page(page)
                 #puts("  [C] #{nav.url}: #{nav.title}")
             end
-            navtree.recomputeTree()
+            navtree.recomputeTree(primary_urls(site))
             return navtree
         end
 
-        def recomputeTree()
+        def self.html_page?(page)
+            page.output_ext == ".html"
+        end
+
+        def self.primary_urls(site)
+            Array(site.data['navbar']).map { |item| item['url'] }.compact
+        end
+
+        def self.primary_url_for(url, primary_urls)
+            normalized = with_trailing_slash(url)
+            primary_urls
+                .select { |candidate| normalized.start_with?(with_trailing_slash(candidate)) }
+                .max_by { |candidate| with_trailing_slash(candidate).length }
+        end
+
+        def self.with_trailing_slash(url)
+            url.end_with?('/') ? url : url + '/'
+        end
+
+        def self.report_stubs(site)
+            navigation = site.config['navigation']
+            return unless navigation.is_a?(Hash) && navigation['report-stubs'] == true
+            site.data['nav'].stub_urls.each do |url|
+                Jekyll.logger.warn("Navigation stub without an index page: #{url}")
+            end
+        end
+
+        def stub_urls
+            urls = []
+            subnodes.each do |subnode|
+                urls << subnode.url if subnode.stub
+                urls.concat(subnode.stub_urls)
+            end
+            urls
+        end
+
+        def self.section_mode?(site)
+            navigation = site.is_a?(Jekyll::Site) ? site.config['navigation'] : site['navigation']
+            navigation.is_a?(Hash) && navigation['sidebar'] == 'section'
+        end
+
+        def recomputeTree(primary_urls = [])
+            link_aliases
             recomputeLevel(nil)
+            apply_section_data(primary_urls, {})
+        end
+
+        def apply_section_data(primary_urls, sidebar_roots)
+            if @page != nil && !@alias
+                root = section_root
+                sidebar = root && (sidebar_roots.key?(root) ? sidebar_roots[root] : (sidebar_roots[root] = root.sidebar_candidate))
+                @page.data['nav_section_url'] = sidebar&.url
+                @page.data['nav_section_title'] = sidebar&.label
+                @page.data['nav_primary_url'] = Nav.primary_url_for(@url, primary_urls)
+            end
+            subnodes.each { |subnode| subnode.apply_section_data(primary_urls, sidebar_roots) }
+        end
+
+        def depth
+            @parent == nil ? 0 : @parent.depth + 1
+        end
+
+        def section_flag?
+            [true, 'true'].include?(@page&.data&.[]('nav-section'))
+        end
+
+        def section_root
+            return nil if @parent == nil
+            node = self
+            while node.depth > 1
+                return node if node.section_flag?
+                node = node.parent
+            end
+            node
+        end
+
+        def sidebar_candidate
+            presentableSubnodes.empty? ? nil : self
+        end
+
+        def sidebar_root
+            section_root&.sidebar_candidate
+        end
+
+        def find(url)
+            node = self
+            slugize(url).each do |slug|
+                node = node.resolve(slug)
+                return nil if node == nil
+            end
+            node
         end
 
         def recomputeLevel(parent)
@@ -352,10 +596,11 @@ module Evolveum
 
         def update(site)
             site.pages.each do |page|
+                next unless Nav.html_page?(page)
                 nav = index_page(page)
                 #puts("  [U] #{nav.url}: #{nav.title}")
             end
-            recomputeTree()
+            recomputeTree(Nav.primary_urls(site))
         end
 
         def index_page(page)
@@ -376,13 +621,28 @@ module Evolveum
                 nav.display_order = 100
             end
             if page.data['alias'] != nil
-                if page.data['alias'].kind_of?(Array)
-                    page.data['alias'].each { |a| index_alias(a, page)}
-                else
-                    index_alias(page.data['alias'], page)
-                end
+                @pending_aliases ||= []
+                aliases = page.data['alias'].kind_of?(Array) ? page.data['alias'] : [page.data['alias']]
+                aliases.each { |a| @pending_aliases << [a, page] }
             end
             nav
+        end
+
+        def link_aliases
+            linked = (@pending_aliases || []).map { |aliasdef, page| index_alias(aliasdef, page) }.compact
+            @pending_aliases = []
+            linked.each do |alias_nav|
+                own_nav = find(alias_nav.url)
+                next if own_nav == nil || own_nav.section_root == alias_nav.parent.section_root
+                warn_once("Alias of page #{alias_nav.url} is in another section, under #{alias_nav.parent.url || alias_nav.parent.slug}.")
+            end
+        end
+
+        def warn_once(message)
+            @warned ||= {}
+            return if @warned[message]
+            @warned[message] = true
+            Jekyll.logger.warn(message)
         end
 
         def index_alias(aliasdef, page)
@@ -411,7 +671,11 @@ module Evolveum
                 end
                 #Jekyll.logger.error("Page alias error: referencing non-reference documentation from reference documentation in page #{page.url}")
             end
-            parent_nav = index_path(parent_url)
+            parent_nav = find(parent_url)
+            if parent_nav == nil
+                warn_once("Alias parent #{parent_url} does not exist, in alias specification in page #{page.url}. Ignoring.")
+                return
+            end
             slug = aliasdef['slug']
             if slug == nil
                 slug = slugize(page.url).last
@@ -436,6 +700,7 @@ module Evolveum
             if (sub_nav.display_order == 0)
                 sub_nav.display_order = 100
             end
+            sub_nav
         end
 
         def index_path(url)
@@ -474,8 +739,12 @@ module Evolveum
         end
 
         def add(subnode)
+            subnode.parent = self
             @subnodes << subnode
         end
+
+        attr_writer :parent
+        protected :parent=
 
         def to_liquid()
             return self
@@ -740,4 +1009,9 @@ end
 Jekyll::Hooks.register :site, :pre_render do |site|
     puts "=========[ EVOLVEUM nav ]============== pre_render"
     site.data['nav'].update(site)
+    Evolveum::Nav.report_stubs(site)
+end
+
+Jekyll::Hooks.register :site, :post_write do |site|
+    Evolveum::FullNavtree.write(site)
 end

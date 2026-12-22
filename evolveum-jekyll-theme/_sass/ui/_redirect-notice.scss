@@ -1,0 +1,36 @@
+.ev-redirect-notice__box {
+  display: flex;
+  align-items: center;
+  gap: var(--ev-space-2);
+  margin-bottom: var(--ev-space-3);
+  padding: var(--ev-space-2) var(--ev-space-2) var(--ev-space-2) var(--ev-space-3);
+  border: 1px solid var(--ev-notice-accent);
+  border-radius: var(--ev-field-radius);
+  color: var(--ev-color-text);
+  background-color: var(--ev-color-bg-subtle);
+  font-size: var(--ev-font-size-sm);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ev-redirect-notice__icon {
+  color: var(--ev-notice-accent);
+  font-size: 1.125rem;
+}
+
+.ev-redirect-notice__text {
+  flex: 1;
+  margin: 0;
+}
+
+.ev-redirect-notice__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  float: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 1.125rem;
+}

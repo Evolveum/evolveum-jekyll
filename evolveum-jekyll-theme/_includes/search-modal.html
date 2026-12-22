@@ -1,0 +1,59 @@
+<dialog id="search-modal" aria-labelledby="search-modal-title">
+    <div class="ev-search-dialog">
+        <div class="ev-search-content">
+            <div class="ev-search-header" id="modalHeader">
+                <h2 id="search-modal-title" class="ev-visually-hidden">Search documentation</h2>
+                <div class="ev-search-bar">
+                    <form autocomplete="off" class="ev-search-form" method="get" id="search-ddg" role="search">
+                        <input autocomplete="off" type="hidden" name="sites" value="{{ site.environment.docsUrl }}">
+                        <label for="searchbar" class="ev-visually-hidden">Search documentation</label>
+                        <input autocomplete="off" class="ev-input" id="searchbar" type="search" placeholder="Type to search" name="q">
+                    </form>
+                    {% if site.environment.name contains 'docs' %}
+                    <div id="version-search-select">
+                        <button type="button" id="version-search-toggle" class="ev-select" data-ev-toggle aria-expanded="false" aria-controls="version-search-panel">
+                            <span id="version-search-label">Versions</span>
+                        </button>
+                        <div id="version-search-panel" class="ev-collapse" role="group" aria-label="Versions to search">
+                            <label><input type="checkbox" value="Development" data-tokens="master"> Development</label>
+                            {% assign versions = site.data.midpoint-versions | reverse %}
+                            {% assign today = 'now' | date: '%Y-%m-%d' %}
+                            {% for v in versions %}
+                            {% if v.docsBranch != nil and v.docsDisplayBranch != nil %}
+                            {% assign end_of_support = v.endOfSupport | date: '%Y-%m-%d' %}
+                            {% if v.endOfSupport == nil or end_of_support >= today %}
+                            <label><input type="checkbox" value="{{ v.docsDisplayBranch }}" data-default="{% if v.defaultBranch == true %}default{% else %}not{% endif %}" data-tokens="{{ v.docsBranch }}"> {{ v.docsDisplayBranch }}</label>
+                            {% endif %}
+                            {% endif %}
+                            {% endfor %}
+                            <label><input type="checkbox" value="4.7 and earlier" data-tokens="before-4.8"> 4.7 and earlier</label>
+                        </div>
+                    </div>
+                    {% endif %}
+                    <button type="button" id="docssearchbutton" class="ev-button ev-button--primary ev-search-submit">Search</button>
+                    <button type="button" id="search-modal-close" class="ev-close" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% if site.environment.name contains 'docs' %}
+                <div id="checkboxes" role="group" aria-label="Search categories">
+                    <button type="button" id="ovalGuide" class="ev-search-filter" aria-pressed="true">{% icon "check" id="checkGuide" %}&nbsp;GUIDE</button>
+                    <button type="button" id="ovalBook" class="ev-search-filter" aria-pressed="true">{% icon "check" id="checkBook" %}&nbsp;BOOK</button>
+                    <button type="button" id="ovalReference" class="ev-search-filter" aria-pressed="true">{% icon "check" id="checkReference" %}&nbsp;REFERENCE</button>
+                    <button type="button" id="ovalOther" class="ev-search-filter" aria-pressed="true">{% icon "check" id="checkOther" %}&nbsp;OTHER</button>
+                    <button type="button" id="ovalIntegrations" class="ev-search-filter" aria-pressed="true">{% icon "check" id="checkIntegrations" %}&nbsp;INTEGRATIONS</button>
+                    <button type="button" id="ovalDeveloper" class="ev-search-filter" aria-pressed="false">{% icon "check" id="checkDeveloper" %}&nbsp;DEVELOPER</button>
+                </div>
+                {% endif %}
+            </div>
+            <div class="ev-search-body">
+                <p id="search-status" class="ev-visually-hidden" role="status"></p>
+                <div class="ev-search-list" id="autocombox"></div>
+            </div>
+            <div class="ev-search-footer">
+                <button type="button" id="reportSearchProblemPopover" class="ev-link-button" aria-haspopup="dialog">Report a problem&nbsp;{% icon "flag" style="font-size: 0.69rem;" %}</button>
+            </div>
+        </div>
+    </div>
+{% include report-dialog.html id="search-report" title="Report a problem" type_label="Select the type of problem" last_type="Problem with results" %}
+</dialog>

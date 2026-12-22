@@ -1,0 +1,95 @@
+.footer-logo {
+    display: inline-block;
+    vertical-align: middle;
+    width: 170px;
+    background-size: cover;
+    filter: $footer-logo-filter;
+}
+
+.page-footer {
+    color: var(--ev-color-text-light);
+    background-color: $footer-background-color;
+    margin-top: 2rem;
+    border-top: 1px solid var(--ev-color-separator) !important;
+    .footer-body {
+        // padding-bottom: 1.25rem;
+    }
+    .footer-heading {
+        font-size: x-large;
+        margin-bottom: 1rem;
+    }
+    .footer-description {
+        color: var(--ev-color-text-light-soft);
+    }
+    .footer-list {}
+    a {
+        color: var(--ev-color-text-light-soft);
+    }
+    .social {
+        margin-right: 0.5rem;
+    }
+    .copyright {
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--ev-color-separator) !important;
+    }
+}
+
+.max-width {
+    max-width: 1440px;
+}
+
+div.dt-container div.dt-layout-table>div {
+    overflow-x: auto;
+    margin-bottom: 2rem;
+}
+
+.dataTable {
+    margin-bottom: 0rem !important;
+}
+
+.rule {
+  float: right;
+  width: 30%;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  margin-left: 30px;
+  margin-right: 0px;
+  padding: 10px;
+  border: solid grey 1px;
+
+  title {
+    display: block;
+    font-weight: bold;
+  }
+
+  title::before {
+    content: "Simplified Rule";
+    display: block;
+    background: var(--ev-color-bg);
+    margin-top:-20px;
+    margin-left:5px;
+    padding-left:5px;
+    padding-right:5px;
+    border: solid grey 1px;
+    width: 8em;
+  }
+}
+
+.datatable-config {
+    display: none !important;
+}
+
+.dataTables_wrapper {
+    margin-bottom: 2.5rem;
+}
+
+table.dataTable {
+    margin-left: 0 !important;
+}
+
+.notShown {
+  font-size: 0.78rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--ev-color-text-secondary);
+}

@@ -1,0 +1,26 @@
+{%- comment -%}
+Shows a notice when a visitor lands on the current version from an unsupported one.
+Apache (.htaccess) and xref links add "?original-version=support-4.9". Rename the parameter with "redirect_notice.param" in _config.yml.
+data-versions maps the branch slug to the display version, for example "support-4.9" to "4.9".
+{%- endcomment -%}
+{%- assign redirect_param = site.redirect_notice.param | default: 'original-version' -%}
+{%- assign redirect_separator = '' -%}
+{%- capture redirect_versions_json -%}
+  {
+  {%- for ver in site.data['midpoint-versions'] -%}
+    {%- if ver.docsBranch and ver.docsDisplayBranch -%}
+      {{- redirect_separator -}}"{{ ver.docsBranch | remove_first: 'docs/' }}":"{{ ver.docsDisplayBranch }}"
+      {%- assign redirect_separator = ',' -%}
+    {%- endif -%}
+  {%- endfor -%}
+  }
+{%- endcapture -%}
+<div class="ev-redirect-notice js-redirect-notice" data-param="{{ redirect_param | escape }}" data-versions="{{ redirect_versions_json | escape }}" role="status">
+  <div class="ev-redirect-notice__box" hidden>
+    {% icon "info-circle" class="ev-redirect-notice__icon" %}
+    <p class="ev-redirect-notice__text">You were redirected from version <strong class="js-redirect-version"></strong> to the current version.</p>
+    <button class="ev-close ev-redirect-notice__close js-redirect-close" type="button" aria-label="Dismiss notice">
+      {% icon "x" %}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<dialog id="{{ include.id }}" class="ev-report-dialog" aria-labelledby="{{ include.id }}-title">
+    <form method="dialog">
+        <h2 id="{{ include.id }}-title" class="ev-report-title">{{ include.title }}</h2>
+        <div class="ev-field">
+            <label for="{{ include.id }}-type">{{ include.type_label }}</label>
+            <select class="ev-select" id="{{ include.id }}-type">
+                <option value="">Type of a problem</option>
+                <option>Visual bug</option>
+                <option>Functional bug</option>
+                <option>{{ include.last_type }}</option>
+            </select>
+        </div>
+        <div class="ev-field">
+            <label for="{{ include.id }}-details">Details of the problem</label>
+            <textarea class="ev-input" id="{{ include.id }}-details" rows="5"></textarea>
+        </div>
+        <button type="submit" class="ev-button ev-button--secondary">Close</button>
+        <button type="button" class="ev-button ev-button--primary" id="{{ include.id }}-send">Send message</button>
+    </form>
+</dialog>

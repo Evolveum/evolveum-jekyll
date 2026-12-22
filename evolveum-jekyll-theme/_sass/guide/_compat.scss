@@ -1,0 +1,157 @@
+$blockquote-cite-font-color: var(--ev-color-text-soft);
+$admonition-icon-color: var(--ev-color-text-strong);
+$blockquote-font-color: var(--ev-color-text-strong);
+$blockquote-cite-font-color: var(--ev-color-text-soft);
+$blockquote-cite-font-size: 1rem;
+$asciidoc-block-indent: 0rem;
+$asciidoc-block-margin-bottom: 2rem;
+$paragraph-margin-bottom: 2rem;
+$box-radius: 3px;
+$pre-font-family: "Droid Sans Mono",
+"DejaVu Sans Mono",
+"Monospace",
+monospace;
+$pre-font-color: var(--ev-color-text-strong);
+$pre-border-size: 0px;
+$pre-border-style: solid;
+$pre-border-color: var(--ev-color-rule-strong);
+$pre-bg: var(--ev-code-bg);
+$pre-padding: 0.5rem;
+$pre-line-height: 1.45;
+$table-head-font-size: inherit;
+$table-head-font-weight: bold;
+$table-head-font-color: var(--ev-color-text-strong) !default;
+$table-head-background-color: whitesmoke;
+$table-row-font-size: inherit;
+$table-line-height: 1.6;
+$table-head-bg: #f7f8f7;
+$table-even-row-bg: var(--ev-table-hover-bg);
+$table-border-color: var(--ev-table-border-legacy);
+$table-border-style: solid;
+$table-border-size: 1px;
+$table-padding: 0.5rem 0.625rem 0.625rem;
+$table-background: transparent;
+$body-bg: white;
+$body-font-color: rgba(0, 0, 0, 0.8);
+$body-font-family: "Noto Serif",
+"DejaVu Serif",
+serif;
+$header-font-family: "Open Sans",
+"DejaVu Sans",
+sans-serif;
+$header-font-weight: 300;
+$header-font-color: #ba3925;
+$header-line-height: 1.2;
+$header-top-margin: 1em;
+$header-word-spacing: -0.05em;
+$subheader-font-family: $body-font-family;
+$subheader-font-size: 1rem;
+$subheader-font-color: darken($header-font-color, 15%);
+$subheader-font-weight: normal;
+$subheader-font-style: italic;
+$panel-margin-bottom: 2rem;
+$hr-border-style: solid;
+$header-text-rendering: geometricPrecision;
+$subheader-text-rendering: $header-text-rendering !default;
+$list-side-margin: 1rem;
+$definition-list-content-margin-left: 1.5rem !default;
+$inline-list-bottom-margin: $paragraph-margin-bottom / 2;
+$inline-list-item-spacing: $paragraph-margin-bottom !default;
+$panel-padding: 2rem;
+$panel-border-style: solid;
+$panel-border-size: 1px;
+$panel-function-factor: 10%;
+$panel-font-color: var(--ev-color-text-panel);
+$panel-bg: #f8f8f7;
+$sidebar-header-align: center;
+$sidebar-header-border-style: solid !default;
+$sidebar-header-border-size: 0 !default;
+$sidebar-header-border-color: #ddd !default;
+$code-border-size: 0 !default;
+$code-font-family: "Droid Sans Mono",
+"DejaVu Sans Mono",
+monospace;
+$code-font-size: 1em;
+$code-font-weight: normal;
+$code-line-height: 1.45;
+$code-color: var(--ev-code-text);
+$code-bg-color: var(--ev-code-bg);
+$code-padding: 0.1em 0.5ex;
+$code-word-spacing: -0.15em;
+$code-text-rendering: optimizeSpeed;
+$thumb-border-style: solid !default;
+$thumb-border-width: 4px !default;
+$thumb-border-color: #fff !default;
+$thumb-box-shadow: 0 0 0 1px #ddd !default;
+$include-asciidoc-role-classes: true !default;
+@mixin panel($bg:$panel-bg, $padding:$panel-padding, $adjust:$panel-header-adjust, $bg-token:null, $border-token:null) {
+    @if $bg {
+        $bg-lightness: lightness($bg);
+        border-style: $panel-border-style;
+        border-width: $panel-border-size;
+        border-color: if($border-token, $border-token, scale-color($bg, $lightness: $panel-function-factor));
+        margin-bottom: $panel-margin-bottom;
+        padding: $padding;
+        background: if($bg-token, $bg-token, $bg);
+        @if $bg-lightness>=50% {
+            color: $panel-font-color;
+        }
+        @else {
+            color: $panel-font-color-alt;
+        }
+        // Respect the padding, fool.
+        &>:first-child {
+            margin-top: 0;
+        }
+        &>:last-child {
+            margin-bottom: 0;
+        }
+        @if $adjust {
+            // We set the font color based on the darkness of the bg.
+            @if $bg-lightness>=50% {
+                h1,
+                h2,
+                h3,
+                h4,
+                h5,
+                h6,
+                p,
+                li,
+                dl {
+                    color: $panel-font-color;
+                }
+            }
+            @else {
+                h1,
+                h2,
+                h3,
+                h4,
+                h5,
+                h6,
+                p,
+                li,
+                dl {
+                    color: $panel-font-color-alt;
+                }
+            }
+            // reset header line-heights for panels
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                line-height: 1;
+                margin-bottom: rem-calc(20) / 2;
+                &.subheader {
+                    line-height: 1.4;
+                }
+            }
+        }
+    }
+}
+@mixin ordered-list-type($class, $type) {
+    ol.#{$class} {
+        list-style-type: #{$type};
+    }
+}

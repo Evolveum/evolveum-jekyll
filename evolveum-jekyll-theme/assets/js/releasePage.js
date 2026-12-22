@@ -1,5 +1,4 @@
-$(document).ready(function() {
-    const releaseNavTabs = document.querySelectorAll('.release-nav-tab');
+document.addEventListener('DOMContentLoaded', function() {
     const releaseNavTables = document.querySelectorAll('.release-nav-table');
 
     releaseNavTables.forEach(table => {
@@ -11,18 +10,5 @@ $(document).ready(function() {
 
             rows.forEach(row => tbody.appendChild(row));
         }
-    });
-
-    releaseNavTabs.forEach((tab, index) => {
-        tab.addEventListener('click', function() {
-            releaseNavTables.forEach(table => {
-                table.style.display = 'none';
-            });
-            releaseNavTables[index].style.display = 'inline-table';
-            releaseNavTabs.forEach(tab => {
-                tab.classList.remove('active');
-            });
-            tab.classList.add('active');
-        });
     });
 });

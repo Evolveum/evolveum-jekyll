@@ -1,0 +1,16 @@
+{%- assign tag_mode = site.page_tags | default: "none" -%}
+{%- if page.tag_links and tag_mode == include.variant or page.tag_links and tag_mode == "both" -%}
+<div class="ev-tags ev-tags--{{ include.variant }}">
+  {%- if include.variant == "aside" %}
+  <h2 class="ev-aside__title" id="tags-title">Tags</h2>
+  <ul aria-labelledby="tags-title">
+  {%- else %}
+  <span class="ev-tags__title" id="tags-inline-title">Tags:</span>
+  <ul aria-labelledby="tags-inline-title">
+  {%- endif %}
+    {%- for tag in page.tag_links %}
+    <li><a href="{{ tag.url }}">{% icon "tag" %}{{ tag.name | escape }}</a></li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endif -%}
